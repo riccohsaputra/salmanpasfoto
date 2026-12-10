@@ -29,6 +29,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://riccohsaputra.github.io/salmanpasfoto/og-image.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23FAF9F7%22%2F%3E%3Cpath%20d%3D%22M%2024%2012%20L%2012%2012%20L%2012%2024%22%20fill%3D%22none%22%20stroke%3D%22%23E5322D%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M%2040%2052%20L%2052%2052%20L%2052%2040%22%20fill%3D%22none%22%20stroke%3D%22%23E5322D%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2226%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%231C1E21%22%2F%3E%3C%2Fsvg%3E">
+  <style id="printPageStyle">
+    @page { size: 102mm 152mm; margin: 0; }
+    @media print { #printArea img { width: 102mm; height: 152mm; } }
+  </style>
   <style>
     :root {
       --bg: #FAF9F7;
@@ -1164,6 +1168,114 @@
       border: 0;
     }
 
+    /* Quality Warning Box */
+    .quality-warn {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.88rem;
+    }
+
+    .quality-warn-title {
+      font-weight: 700;
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+    }
+
+    .quality-warn ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .quality-warn li + li {
+      margin-top: 4px;
+    }
+
+    .custom-size-row {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .custom-size-row.is-visible {
+      display: flex;
+      animation: ektp-in 0.25s ease;
+    }
+
+    .custom-size-row label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .input-cm {
+      width: 84px;
+    }
+
+    .custom-px-badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .adjust-toggles {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sheet-paper-group {
+      margin-top: 4px;
+    }
+
+    .sheet-paper-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .sheet-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
+
+      body > *:not(#printArea) {
+        display: none !important;
+      }
+
+      #printArea {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #printArea img {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
     @media (min-width: 768px) {
       .step1-grid {
         grid-template-columns: 1.4fr 1fr;
@@ -1301,6 +1413,8 @@
         <button type="button" id="btnResetPosisi" class="btn btn-ghost" data-i18n="btnResetPos" disabled>Atur Ulang Posisi</button>
       </div>
 
+      <div id="qualityWarn" class="quality-warn" role="status" aria-live="polite" hidden></div>
+
       <div class="editor-layout">
         <div class="preview-panel">
           <div class="canvas-frame">
@@ -1357,6 +1471,33 @@
                 <span class="chip-main" data-i18n="size4x6Title">4×6 cm</span>
                 <span class="chip-sub" data-i18n="size4x6Sub">berkas resmi / paspor</span>
               </button>
+              <button type="button" class="chip-btn chip-stacked" data-size="paspor">
+                <span class="chip-main" data-i18n="sizePasporTitle">3,5×4,5 cm</span>
+                <span class="chip-sub" data-i18n="sizePasporSub">paspor / visa</span>
+              </button>
+              <button type="button" class="chip-btn chip-stacked" data-size="2x2in">
+                <span class="chip-main" data-i18n="size2x2inTitle">2×2 inci</span>
+                <span class="chip-sub" data-i18n="size2x2inSub">visa AS / tes intl</span>
+              </button>
+              <button type="button" class="chip-btn chip-stacked" data-size="3x3">
+                <span class="chip-main" data-i18n="size3x3Title">3×3 cm</span>
+                <span class="chip-sub" data-i18n="size3x3Sub">persegi kecil</span>
+              </button>
+              <button type="button" class="chip-btn chip-stacked" data-size="5x5">
+                <span class="chip-main" data-i18n="size5x5Title">5×5 cm</span>
+                <span class="chip-sub" data-i18n="size5x5Sub">visa / sertifikat</span>
+              </button>
+              <button type="button" class="chip-btn chip-stacked" data-size="bebas">
+                <span class="chip-main" data-i18n="sizeBebasTitle">Ukuran bebas</span>
+                <span class="chip-sub" data-i18n="sizeBebasSub">isi cm sendiri</span>
+              </button>
+            </div>
+            <div class="custom-size-row" id="customSizeRow">
+              <label for="customW" data-i18n="customWLabel">Lebar (cm):</label>
+              <input type="number" id="customW" class="input-number input-cm" value="2.5" min="1" max="15" step="0.1">
+              <label for="customH" data-i18n="customHLabel">Tinggi (cm):</label>
+              <input type="number" id="customH" class="input-number input-cm" value="3.5" min="1" max="15" step="0.1">
+              <span class="custom-px-badge" id="customPxInfo">295×413 px</span>
             </div>
           </div>
 
@@ -1411,6 +1552,14 @@
               </div>
               <input type="range" id="contrastRange" min="60" max="140" step="1" value="100">
             </div>
+
+            <div class="adjust-toggles">
+              <div class="chip-row">
+                <button type="button" id="btnFixLight" class="chip-btn" aria-pressed="false" data-i18n="btnFixLight">Perbaiki Cahaya</button>
+                <button type="button" id="btnBw" class="chip-btn" aria-pressed="false" data-i18n="btnBw">Hitam Putih</button>
+              </div>
+              <p class="control-note" data-i18n="adjustTogglesNote">Hanya mengubah foto orangnya — warna latar tetap utuh.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1453,19 +1602,38 @@
 
         <div class="download-box">
           <div>
-            <h3 data-i18n="sheetTitle">Lembar cetak 4R (JPG)</h3>
-            <p id="sheetDesc">Kertas foto 4R (10×15 cm), ukuran standar tempat cetak foto — berisi 6 foto (3×2) dengan garis potong tipis (1181×1772 piksel).</p>
+            <h3 id="sheetTitle" data-i18n="sheetTitle4r">Lembar cetak 4R (JPG)</h3>
+            <div class="sheet-paper-group">
+              <span class="sheet-paper-label" data-i18n="sheetPaperLabel">Pilih ukuran kertas cetak:</span>
+              <div id="sheetPaper" class="chip-row" role="group" aria-label="Pilih kertas cetak" data-i18n-aria="sheetPaperAria">
+                <button type="button" class="chip-btn chip-stacked is-active" data-paper="4r">
+                  <span class="chip-main" data-i18n="paper4rTitle">Kertas 4R</span>
+                  <span class="chip-sub" data-i18n="paper4rSub">10×15 cm · tempat cetak foto</span>
+                </button>
+                <button type="button" class="chip-btn chip-stacked" data-paper="a4">
+                  <span class="chip-main" data-i18n="paperA4Title">Kertas A4</span>
+                  <span class="chip-sub" data-i18n="paperA4Sub">kertas A4 printer rumah/kantor</span>
+                </button>
+              </div>
+            </div>
+            <p id="sheetDesc" style="margin-top:10px;">Kertas foto 4R (10×15 cm), ukuran standar tempat cetak foto — berisi 6 foto (3×2) dengan garis potong tipis (1181×1772 piksel).</p>
           </div>
 
           <p class="control-note" style="margin:0;">
             <strong data-i18n="sheetTipsStrong">Tips cetak:</strong>
-            <span data-i18n="sheetTipsText">bawa file ini ke tempat cetak foto dan minta cetak ukuran 4R (10×15 cm) tanpa pemotongan otomatis agar ukuran pas foto tetap presisi.</span>
+            <span id="sheetTipsText" data-i18n="sheetTipsText">bawa file ini ke tempat cetak foto dan minta cetak ukuran 4R (10×15 cm) tanpa pemotongan otomatis agar ukuran pas foto tetap presisi.</span>
           </p>
 
           <div>
-            <button type="button" id="btnDownloadSheet" class="btn btn-primary" style="width:100%;" disabled data-i18n="btnDownloadSheet">
-              Unduh Lembar Cetak 4R
-            </button>
+            <div class="sheet-btn-stack">
+              <button type="button" id="btnDownloadSheet" class="btn btn-primary" style="width:100%;" disabled data-i18n="btnDownloadSheet">
+                Unduh Lembar Cetak 4R
+              </button>
+              <button type="button" id="btnPrintSheet" class="btn btn-ghost" style="width:100%;" disabled data-i18n="btnPrintSheet">
+                Cetak Langsung
+              </button>
+            </div>
+            <p class="control-note" style="margin:6px 0 0;" data-i18n="printGuideNote">Saat mencetak: pilih kertas sesuai (4R / A4) dan atur skala 100% (ukuran sebenarnya) agar dimensi foto tidak mengecil.</p>
             <p class="control-note download-wait-hint" data-i18n="downloadWaitHint">Pilih foto dulu di Langkah 1, lalu atur di Langkah 2.</p>
             <div class="download-result" id="sheetResult"></div>
           </div>
@@ -1535,6 +1703,10 @@
     </div>
   </div>
 
+  <div id="printArea" aria-hidden="true">
+    <img id="printSheetImg" alt="">
+  </div>
+
   <script>
     (function () {
       "use strict";
@@ -1546,29 +1718,54 @@
       };
 
       const SIZES = {
-        "2x3": { label: "2×3 cm", w: 236, h: 354, cols: 3, rows: 3, count: 9, gap: 24 },
-        "3x4": { label: "3×4 cm", w: 354, h: 472, cols: 3, rows: 2, count: 6, gap: 16 },
-        "4x6": { label: "4×6 cm", w: 472, h: 709, cols: 2, rows: 2, count: 4, gap: 24 }
+        "2x3": { labelId: "2×3 cm", labelEn: "2×3 cm", wCm: 2, hCm: 3, w: 236, h: 354 },
+        "3x4": { labelId: "3×4 cm", labelEn: "3×4 cm", wCm: 3, hCm: 4, w: 354, h: 472 },
+        "4x6": { labelId: "4×6 cm", labelEn: "4×6 cm", wCm: 4, hCm: 6, w: 472, h: 709 },
+        "paspor": { labelId: "3,5×4,5 cm", labelEn: "3.5×4.5 cm", wCm: 3.5, hCm: 4.5, w: 413, h: 531 },
+        "2x2in": { labelId: "2×2 inci", labelEn: "2×2 in", wCm: 5.08, hCm: 5.08, w: 600, h: 600 },
+        "3x3": { labelId: "3×3 cm", labelEn: "3×3 cm", wCm: 3, hCm: 3, w: 354, h: 354 },
+        "5x5": { labelId: "5×5 cm", labelEn: "5×5 cm", wCm: 5, hCm: 5, w: 591, h: 591 },
+        "bebas": { labelId: "Ukuran bebas", labelEn: "Custom", wCm: 2.5, hCm: 3.5, w: 295, h: 413 }
       };
 
-      const SHEET_4R = { w: 1181, h: 1772 };
+      const SHEET_PAPERS = {
+        "4r": { key: "4r", code: "4R", w: 1181, h: 1772, mmW: 102, mmH: 152, margin: 24, gap: 24 },
+        "a4": { key: "a4", code: "A4", w: 2480, h: 3508, mmW: 210, mmH: 297, margin: 60, gap: 24 }
+      };
+
+      const LEGACY_4R_GRID = {
+        "2x3": { cols: 3, rows: 3, count: 9, gap: 24 },
+        "3x4": { cols: 3, rows: 2, count: 6, gap: 16 },
+        "4x6": { cols: 2, rows: 2, count: 4, gap: 24 }
+      };
 
       const state = {
         sessionToken: 0,
         busy: false,
         photoReady: false,
         subjectImg: null,
+        fixedLightCanvas: null,
         originalBlob: null,
         objectUrls: [],
         sizeKey: "3x4",
+        customW: 2.5,
+        customH: 3.5,
+        sheetPaper: "4r",
         bgKey: "merah",
         bgColor: BG_COLORS.merah,
         activePreset: null,
         zoom: 100,
         brightness: 100,
         contrast: 100,
+        fixLight: false,
+        bw: false,
         panX: 0,
         panY: 0,
+        detectedFace: null,
+        autoPose: null,
+        manualPoseEdited: false,
+        faceDetectNote: null,
+        qualityWarnings: [],
         activePointers: new Map(),
         dragStart: null,
         pinchStart: null,
@@ -1578,6 +1775,8 @@
       };
 
       let heicLoaderPromise = null;
+      let faceDetectorPromise = null;
+      let faceDetectorInstance = null;
       let cameraStream = null;
       let cameraRequestToken = 0;
       let LANG = "id";
@@ -1662,6 +1861,18 @@
           size3x4Sub: "ijazah / lamaran",
           size4x6Title: "4×6 cm",
           size4x6Sub: "berkas resmi / paspor",
+          sizePasporTitle: "3,5×4,5 cm",
+          sizePasporSub: "paspor / visa",
+          size2x2inTitle: "2×2 inci",
+          size2x2inSub: "visa AS / tes intl",
+          size3x3Title: "3×3 cm",
+          size3x3Sub: "persegi kecil",
+          size5x5Title: "5×5 cm",
+          size5x5Sub: "visa / sertifikat",
+          sizeBebasTitle: "Ukuran bebas",
+          sizeBebasSub: "isi cm sendiri",
+          customWLabel: "Lebar (cm):",
+          customHLabel: "Tinggi (cm):",
           bgLabel: "Warna latar",
           bgRed: "Merah",
           bgBlue: "Biru",
@@ -1672,16 +1883,49 @@
           zoomLabel: "Perbesaran (Zoom)",
           brightLabel: "Kecerahan wajah",
           contrastLabel: "Kontras",
+          btnFixLight: "Perbaiki Cahaya",
+          btnBw: "Hitam Putih",
+          adjustTogglesNote: "Hanya mengubah foto orangnya — warna latar tetap utuh.",
           step3Title: "Unduh hasil pas foto",
           singleTitle: "Pas foto satuan (JPG)",
           targetKbLabel: "Batasi ukuran file (KB) — untuk syarat unggah instansi, mis. CPNS maks 200 KB",
           targetKbAria: "Angka batas ukuran file dalam KB",
           btnDownloadSingle: "Unduh Pas Foto",
-          sheetTitle: "Lembar cetak 4R (JPG)",
+          sheetTitle4r: "Lembar cetak 4R (JPG)",
+          sheetTitleA4: "Lembar cetak A4 (JPG)",
+          sheetPaperLabel: "Pilih ukuran kertas cetak:",
+          sheetPaperAria: "Pilih ukuran kertas cetak",
+          paper4rTitle: "Kertas 4R",
+          paper4rSub: "10×15 cm · tempat cetak foto",
+          paperA4Title: "Kertas A4",
+          paperA4Sub: "kertas A4 printer rumah/kantor",
           sheetTipsStrong: "Tips cetak:",
           sheetTipsText: "bawa file ini ke tempat cetak foto dan minta cetak ukuran 4R (10×15 cm) tanpa pemotongan otomatis agar ukuran pas foto tetap presisi.",
+          sheetTipsA4: "cetak di kertas A4 pada printer rumah/kantor dengan skala 100% (ukuran sebenarnya / Actual Size), lalu potong mengikuti garis tipis.",
           btnDownloadSheet: "Unduh Lembar Cetak 4R",
+          btnDownloadSheet4r: "Unduh Lembar Cetak 4R",
+          btnDownloadSheetA4: "Unduh Lembar Cetak A4",
+          btnPrintSheet: "Cetak Langsung",
+          printGuideNote: "Saat mencetak: pilih kertas sesuai (4R / A4) dan atur skala 100% (ukuran sebenarnya) agar dimensi foto tidak mengecil.",
           downloadWaitHint: "Pilih foto dulu di Langkah 1, lalu atur di Langkah 2.",
+          qualityWarnTitle: "Catatan kualitas foto (unduh tetap bisa):",
+          warnSmallPhoto: "Resolusi foto asal agak kecil ({w}×{h} piksel) — hasil cetak bisa kurang tajam. Pakai foto yang lebih besar dan jelas bila ada.",
+          warnFaceTilted: "Wajah terlihat agak miring — untuk pas foto resmi, sebaiknya foto ulang dengan kepala tegak lurus menghadap kamera.",
+          warnFaceSmall: "Wajah terlihat terlalu kecil di foto — saat diperbesar hasilnya bisa buram. Sebaiknya ambil foto lebih dekat.",
+          warnFaceDark: "Cahaya pada wajah terlihat agak gelap — coba aktifkan tombol Perbaiki Cahaya di bawah, naikkan Kecerahan, atau foto ulang di tempat lebih terang.",
+          statusReadyFaceAuto: "Foto siap diatur! Latar dihapus & posisi wajah dirapikan otomatis di Langkah 2. Geser atau zoom manual bila perlu.",
+          statusReadyFaceNone: "Foto siap diatur! Wajah tidak terdeteksi otomatis — geser dan atur zoom secara manual di Langkah 2.",
+          statusReadyFaceFail: "Foto siap diatur! Penataan wajah otomatis belum tersedia saat ini — geser dan atur zoom secara manual di Langkah 2.",
+          statusFallbackFaceAuto: "Memakai foto asli tanpa hapus latar belakang. Posisi wajah dirapikan otomatis — atur ulang bila perlu.",
+          statusFallbackFaceManual: "Memakai foto asli tanpa hapus latar belakang. Anda tetap bisa mengatur posisi, kecerahan, dan mengunduh.",
+          sheetDesc4r: "Kertas foto 4R (10×15 cm), ukuran standar tempat cetak foto — berisi {count} foto ({cols}×{rows}) dengan garis potong tipis ({sw}×{sh} piksel).",
+          sheetDescA4: "Kertas A4 (21×29,7 cm) untuk printer rumah/kantor — berisi {count} foto ({cols}×{rows}) dengan garis potong tipis ({sw}×{sh} piksel).",
+          sheetDescNotFit: "Ukuran foto {label} lebih besar dari kertas 4R (10×15 cm). Pilih kertas A4 di atas atau perkecil ukuran bebas untuk membuat lembar cetak.",
+          sheetResOkPaper: "Terunduh: {filename} ({sizeText}, isi {count} foto di kertas {paper}). Cek folder Unduhan Anda.",
+          statusSheetOkPaper: "Terunduh: {filename} ({sizeText}, isi {count} foto pada kertas {paper}). Cek folder Unduhan Anda.",
+          errSheetNotFit: "Ukuran pas foto melebihi kertas 4R. Pilih Kertas A4 atau perkecil ukuran foto.",
+          errPrintSheet: "Gagal menyiapkan tampilan cetak: {detail}.",
+          statusPrintOpened: "Jendela cetak dibuka untuk kertas {paper} ({count} foto). Pastikan ukuran kertas sesuai dan skala 100%.",
           limitsTitle: "Batas Jujur Penggunaan",
           limit1: "Hasil akhir bergantung pada foto awal (cahaya, ketajaman, dan posisi wajah). Foto yang buram atau gelap tidak bisa disulap menjadi setajam foto studio.",
           limit2: "Tepi rambut hasil potong AI bisa kurang halus dibanding edit manual di studio, terutama untuk rambut keriting/mengembang atau latar foto awal yang ramai.",
@@ -1809,6 +2053,18 @@
           size3x4Sub: "diploma / job form",
           size4x6Title: "4×6 cm",
           size4x6Sub: "official / passport",
+          sizePasporTitle: "3.5×4.5 cm",
+          sizePasporSub: "passport / visa",
+          size2x2inTitle: "2×2 in",
+          size2x2inSub: "US visa / intl exam",
+          size3x3Title: "3×3 cm",
+          size3x3Sub: "small square",
+          size5x5Title: "5×5 cm",
+          size5x5Sub: "visa / certificate",
+          sizeBebasTitle: "Custom size",
+          sizeBebasSub: "enter cm",
+          customWLabel: "Width (cm):",
+          customHLabel: "Height (cm):",
           bgLabel: "Background color",
           bgRed: "Red",
           bgBlue: "Blue",
@@ -1819,16 +2075,49 @@
           zoomLabel: "Zoom",
           brightLabel: "Brightness",
           contrastLabel: "Contrast",
+          btnFixLight: "Fix Lighting",
+          btnBw: "Black & White",
+          adjustTogglesNote: "Applies only to the person — background color stays unchanged.",
           step3Title: "Download your photo",
           singleTitle: "Single ID photo (JPG)",
           targetKbLabel: "Limit file size (KB) — for portal upload rules, e.g. max 200 KB",
           targetKbAria: "Maximum file size in KB",
           btnDownloadSingle: "Download Photo",
-          sheetTitle: "4R print sheet (JPG)",
+          sheetTitle4r: "4R print sheet (JPG)",
+          sheetTitleA4: "A4 print sheet (JPG)",
+          sheetPaperLabel: "Choose print paper size:",
+          sheetPaperAria: "Choose print paper size",
+          paper4rTitle: "4R Paper",
+          paper4rSub: "10×15 cm · photo print shop",
+          paperA4Title: "A4 Paper",
+          paperA4Sub: "A4 paper for home/office printer",
           sheetTipsStrong: "Print tip:",
           sheetTipsText: "take this file to a photo print shop and ask for a 4R (10×15 cm) print without auto-cropping so the photo dimensions stay accurate.",
+          sheetTipsA4: "print on A4 paper using a home or office printer at 100% scale (Actual Size), then trim along the thin cut lines.",
           btnDownloadSheet: "Download 4R Print Sheet",
+          btnDownloadSheet4r: "Download 4R Print Sheet",
+          btnDownloadSheetA4: "Download A4 Print Sheet",
+          btnPrintSheet: "Print Now",
+          printGuideNote: "When printing: select matching paper (4R / A4) and set scale to 100% (Actual Size) so photo dimensions stay accurate.",
           downloadWaitHint: "Choose a photo in Step 1 first, then adjust it in Step 2.",
+          qualityWarnTitle: "Photo quality notes (you can still download):",
+          warnSmallPhoto: "Original photo resolution is small ({w}×{h} px) — prints may look less sharp. Use a larger, clearer photo if available.",
+          warnFaceTilted: "Your head looks slightly tilted — for official ID photos, retake facing straight at the camera.",
+          warnFaceSmall: "The face looks too small in the photo — zooming in may look blurry. Try taking a closer photo.",
+          warnFaceDark: "Face lighting looks dark — try turning on Fix Lighting below, raising Brightness, or retaking in brighter light.",
+          statusReadyFaceAuto: "Photo is ready! Background removed & face centered automatically in Step 2. Drag or zoom to fine-tune.",
+          statusReadyFaceNone: "Photo is ready! No face was detected automatically — please drag and zoom manually in Step 2.",
+          statusReadyFaceFail: "Photo is ready! Automatic face framing isn't available right now — please drag and zoom manually in Step 2.",
+          statusFallbackFaceAuto: "Using the original photo without removing the background. Face position was adjusted automatically — fine-tune if needed.",
+          statusFallbackFaceManual: "Using the original photo without removing the background. You can still adjust position, brightness, and download.",
+          sheetDesc4r: "Standard 4R photo paper (10×15 cm) used by print shops — fits {count} photos ({cols}×{rows}) with thin cut lines ({sw}×{sh} px).",
+          sheetDescA4: "A4 paper (21×29.7 cm) for home/office printers — fits {count} photos ({cols}×{rows}) with thin cut lines ({sw}×{sh} px).",
+          sheetDescNotFit: "The selected size ({label}) is larger than 4R paper (10×15 cm). Pick A4 paper above or reduce custom dimensions to create a print sheet.",
+          sheetResOkPaper: "Downloaded: {filename} ({sizeText}, {count} photos on {paper}). Check your Downloads folder.",
+          statusSheetOkPaper: "Downloaded: {filename} ({sizeText}, {count} photos on {paper} sheet). Check your Downloads folder.",
+          errSheetNotFit: "Photo size exceeds 4R paper. Choose A4 Paper or reduce the custom size.",
+          errPrintSheet: "Failed to prepare print layout: {detail}.",
+          statusPrintOpened: "Print dialog opened for {paper} ({count} photos). Make sure paper size matches and scale is 100%.",
           limitsTitle: "Honest Limitations",
           limit1: "Final quality depends on your original photo (lighting, sharpness, and pose). A blurry or dark photo cannot be turned into a studio-grade shot.",
           limit2: "AI edge cutouts around hair may look less refined than manual studio retouching, especially for curly/voluminous hair or busy backgrounds.",
@@ -1931,8 +2220,20 @@
         btnCamRetake: document.getElementById("btnCamRetake"),
         previewCanvas: document.getElementById("previewCanvas"),
         previewMeta: document.getElementById("previewMeta"),
+        qualityWarn: document.getElementById("qualityWarn"),
+        customSizeRow: document.getElementById("customSizeRow"),
+        customW: document.getElementById("customW"),
+        customH: document.getElementById("customH"),
+        customPxInfo: document.getElementById("customPxInfo"),
+        btnFixLight: document.getElementById("btnFixLight"),
+        btnBw: document.getElementById("btnBw"),
         btnDownloadSingle: document.getElementById("btnDownloadSingle"),
         btnDownloadSheet: document.getElementById("btnDownloadSheet"),
+        btnPrintSheet: document.getElementById("btnPrintSheet"),
+        sheetTitle: document.getElementById("sheetTitle"),
+        sheetTipsText: document.getElementById("sheetTipsText"),
+        printPageStyle: document.getElementById("printPageStyle"),
+        printSheetImg: document.getElementById("printSheetImg"),
         btnHapusSesi: document.getElementById("btnHapusSesi"),
         btnResetPosisi: document.getElementById("btnResetPosisi"),
         zoomRange: document.getElementById("zoomRange"),
@@ -1964,6 +2265,7 @@
       const sizeButtons = Array.from(document.querySelectorAll("[data-size]"));
       const bgButtons = Array.from(document.querySelectorAll("[data-bg]"));
       const presetButtons = Array.from(document.querySelectorAll("[data-preset]"));
+      const paperButtons = Array.from(document.querySelectorAll("[data-paper]"));
 
       // Helpers
       function formatKb(bytes) {
@@ -2053,11 +2355,104 @@
         el.stepPill3.className = "step-pill " + (state.photoReady ? "active" : "");
       }
 
+      function clampCustomCm(val) {
+        const num = parseFloat(val);
+        if (Number.isNaN(num)) return null;
+        return Math.min(15, Math.max(1, Math.round(num * 10) / 10));
+      }
+
+      function formatCmText(cm) {
+        const clean = Number.isInteger(cm) ? String(cm) : cm.toFixed(1).replace(/\.0$/, "");
+        return LANG === "en" ? clean : clean.replace(".", ",");
+      }
+
+      function getActiveSize() {
+        if (state.sizeKey !== "bebas") {
+          const sz = SIZES[state.sizeKey] || SIZES["3x4"];
+          return {
+            key: state.sizeKey,
+            slug: state.sizeKey,
+            label: LANG === "en" ? sz.labelEn : sz.labelId,
+            w: sz.w,
+            h: sz.h,
+            wCm: sz.wCm,
+            hCm: sz.hCm
+          };
+        }
+        const wCm = clampCustomCm(state.customW) || 2.5;
+        const hCm = clampCustomCm(state.customH) || 3.5;
+        const w = Math.max(1, Math.round((wCm / 2.54) * 300));
+        const h = Math.max(1, Math.round((hCm / 2.54) * 300));
+        return {
+          key: "bebas",
+          slug: wCm.toFixed(1).replace(/\.0$/, "") + "x" + hCm.toFixed(1).replace(/\.0$/, "") + "cm",
+          label: formatCmText(wCm) + "×" + formatCmText(hCm) + " cm",
+          w: w,
+          h: h,
+          wCm: wCm,
+          hCm: hCm
+        };
+      }
+
+      function getSheetLayout(paperKey, sizeInfo) {
+        const paper = SHEET_PAPERS[paperKey] || SHEET_PAPERS["4r"];
+        const sz = sizeInfo || getActiveSize();
+        if (paper.key === "4r" && LEGACY_4R_GRID[sz.key]) {
+          const legacy = LEGACY_4R_GRID[sz.key];
+          return {
+            paper: paper,
+            fits: true,
+            cols: legacy.cols,
+            rows: legacy.rows,
+            count: legacy.count,
+            gap: legacy.gap
+          };
+        }
+        if (sz.w > paper.w || sz.h > paper.h) {
+          return { paper: paper, fits: false, cols: 0, rows: 0, count: 0, gap: paper.gap };
+        }
+        const cols = Math.max(1, Math.floor((paper.w - 2 * paper.margin + paper.gap) / (sz.w + paper.gap)));
+        const rows = Math.max(1, Math.floor((paper.h - 2 * paper.margin + paper.gap) / (sz.h + paper.gap)));
+        return {
+          paper: paper,
+          fits: true,
+          cols: cols,
+          rows: rows,
+          count: cols * rows,
+          gap: paper.gap
+        };
+      }
+
+      function renderQualityWarnings() {
+        const items = state.qualityWarnings || [];
+        if (!state.photoReady || items.length === 0) {
+          el.qualityWarn.hidden = true;
+          el.qualityWarn.textContent = "";
+          return;
+        }
+        el.qualityWarn.textContent = "";
+        const title = document.createElement("p");
+        title.className = "quality-warn-title";
+        title.textContent = t("qualityWarnTitle");
+        el.qualityWarn.appendChild(title);
+        const ul = document.createElement("ul");
+        items.forEach(function (item) {
+          const li = document.createElement("li");
+          li.textContent = t(item.key, item.params);
+          ul.appendChild(li);
+        });
+        el.qualityWarn.appendChild(ul);
+        el.qualityWarn.hidden = false;
+      }
+
       function updateButtonsState() {
         const ready = state.photoReady && !state.busy;
+        const layout = getSheetLayout(state.sheetPaper, getActiveSize());
         el.btnDownloadSingle.disabled = !ready;
-        el.btnDownloadSheet.disabled = !ready;
+        el.btnDownloadSheet.disabled = !ready || !layout.fits;
+        el.btnPrintSheet.disabled = !ready || !layout.fits;
         el.btnResetPosisi.disabled = !ready;
+        el.btnFixLight.disabled = !ready;
         el.btnHapusSesi.disabled = !state.photoReady && !state.busy && !state.originalBlob && !cameraStream;
         document.querySelectorAll(".download-wait-hint").forEach(function (hintEl) {
           hintEl.hidden = ready;
@@ -2065,16 +2460,28 @@
       }
 
       function updateMetaText() {
-        const sz = SIZES[state.sizeKey];
+        const sz = getActiveSize();
+        const layout = getSheetLayout(state.sheetPaper, sz);
         el.previewMeta.textContent = t("previewMeta", { label: sz.label, w: sz.w, h: sz.h });
         el.singleDesc.textContent = t("singleDesc", { label: sz.label, w: sz.w, h: sz.h });
-        el.sheetDesc.textContent = t("sheetDesc", {
-          count: sz.count,
-          cols: sz.cols,
-          rows: sz.rows,
-          sw: SHEET_4R.w,
-          sh: SHEET_4R.h
-        });
+        if (el.customPxInfo) {
+          el.customPxInfo.textContent = sz.w + "×" + sz.h + " px";
+        }
+        el.sheetTitle.textContent = t(layout.paper.key === "a4" ? "sheetTitleA4" : "sheetTitle4r");
+        el.sheetTipsText.textContent = t(layout.paper.key === "a4" ? "sheetTipsA4" : "sheetTipsText");
+        el.btnDownloadSheet.textContent = t(layout.paper.key === "a4" ? "btnDownloadSheetA4" : "btnDownloadSheet4r");
+        if (!layout.fits) {
+          el.sheetDesc.textContent = t("sheetDescNotFit", { label: sz.label });
+        } else {
+          el.sheetDesc.textContent = t(layout.paper.key === "a4" ? "sheetDescA4" : "sheetDesc4r", {
+            count: layout.count,
+            cols: layout.cols,
+            rows: layout.rows,
+            sw: layout.paper.w,
+            sh: layout.paper.h
+          });
+        }
+        updateButtonsState();
       }
 
       function applyStaticLang() {
@@ -2117,6 +2524,7 @@
         } catch (_) {}
         applyStaticLang();
         updateMetaText();
+        renderQualityWarnings();
         renderStatus();
         renderDownloadResults();
         renderPreview();
@@ -2132,6 +2540,20 @@
         presetButtons.forEach(function (btn) {
           btn.classList.toggle("is-active", btn.getAttribute("data-preset") === state.activePreset);
         });
+        paperButtons.forEach(function (btn) {
+          btn.classList.toggle("is-active", btn.getAttribute("data-paper") === state.sheetPaper);
+        });
+        if (el.customSizeRow) {
+          el.customSizeRow.classList.toggle("is-visible", state.sizeKey === "bebas");
+        }
+        if (el.btnFixLight) {
+          el.btnFixLight.classList.toggle("is-active", state.fixLight);
+          el.btnFixLight.setAttribute("aria-pressed", state.fixLight ? "true" : "false");
+        }
+        if (el.btnBw) {
+          el.btnBw.classList.toggle("is-active", state.bw);
+          el.btnBw.setAttribute("aria-pressed", state.bw ? "true" : "false");
+        }
         el.customColor.value = state.bgColor;
       }
 
@@ -2764,6 +3186,290 @@
         }
       }
 
+      const MEDIAPIPE_BUNDLE_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs";
+      const MEDIAPIPE_WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm";
+      const MEDIAPIPE_MODEL_URL = "https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite";
+
+      async function createFaceDetectorWithDelegate(vision, fileset, delegate) {
+        return await vision.FaceDetector.createFromOptions(fileset, {
+          baseOptions: {
+            modelAssetPath: MEDIAPIPE_MODEL_URL,
+            delegate: delegate
+          },
+          runningMode: "IMAGE",
+          minDetectionConfidence: 0.45
+        });
+      }
+
+      function ensureFaceDetector() {
+        if (faceDetectorInstance) {
+          return Promise.resolve(faceDetectorInstance);
+        }
+        if (faceDetectorPromise) {
+          return faceDetectorPromise;
+        }
+        faceDetectorPromise = (async function () {
+          const vision = await import(MEDIAPIPE_BUNDLE_URL);
+          const fileset = await vision.FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_URL);
+          try {
+            faceDetectorInstance = await createFaceDetectorWithDelegate(vision, fileset, "GPU");
+            faceDetectorInstance._delegateUsed = "GPU";
+            return faceDetectorInstance;
+          } catch (_) {
+            faceDetectorInstance = await createFaceDetectorWithDelegate(vision, fileset, "CPU");
+            faceDetectorInstance._delegateUsed = "CPU";
+            return faceDetectorInstance;
+          }
+        })().catch(function (err) {
+          faceDetectorPromise = null;
+          throw err;
+        });
+        return faceDetectorPromise;
+      }
+
+      function withTimeout(promise, ms) {
+        return Promise.race([
+          promise,
+          new Promise(function (_, reject) {
+            setTimeout(function () { reject(new Error("Timeout")); }, ms);
+          })
+        ]);
+      }
+
+      function pickMainFaceDetection(detections) {
+        if (!detections || detections.length === 0) return null;
+        let best = null;
+        let bestArea = -1;
+        for (let i = 0; i < detections.length; i++) {
+          const d = detections[i];
+          if (!d || !d.boundingBox) continue;
+          const area = d.boundingBox.width * d.boundingBox.height;
+          if (area > bestArea) {
+            bestArea = area;
+            best = d;
+          }
+        }
+        return best;
+      }
+
+      function computeFaceLuminance(img, bbox) {
+        try {
+          const W = img.naturalWidth;
+          const H = img.naturalHeight;
+          if (!W || !H || !bbox) return null;
+          const c = document.createElement("canvas");
+          const x0 = Math.max(0, Math.floor(bbox.originX));
+          const y0 = Math.max(0, Math.floor(bbox.originY));
+          const x1 = Math.min(W, Math.ceil(bbox.originX + bbox.width));
+          const y1 = Math.min(H, Math.ceil(bbox.originY + bbox.height));
+          const rw = x1 - x0;
+          const rh = y1 - y0;
+          if (rw <= 2 || rh <= 2) return null;
+          c.width = rw;
+          c.height = rh;
+          const cx = c.getContext("2d", { willReadFrequently: true });
+          cx.drawImage(img, x0, y0, rw, rh, 0, 0, rw, rh);
+          const data = cx.getImageData(0, 0, rw, rh).data;
+          let sumLum = 0;
+          let count = 0;
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i + 3] > 128) {
+              sumLum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+              count++;
+            }
+          }
+          return count > 0 ? sumLum / count : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function computeAutoPoseForSize(faceData, img, sizeInfo) {
+        if (!faceData || !faceData.bbox || !img || !img.naturalWidth || !img.naturalHeight) {
+          return { zoom: 100, panX: 0, panY: 0 };
+        }
+        const bbox = faceData.bbox;
+        const headTopY = bbox.originY - 0.35 * bbox.height;
+        const chinY = bbox.originY + bbox.height;
+        const faceSpanY = Math.max(12, chinY - headTopY);
+        const targetSpanY = 0.45 * sizeInfo.h; // 0.56h - 0.11h
+        const desiredScale = targetSpanY / faceSpanY;
+        const baseScale = getBaseScale(img, sizeInfo.w, sizeInfo.h);
+        const zoom = Math.min(400, Math.max(30, Math.round((desiredScale / baseScale) * 100)));
+        const actualScale = baseScale * (zoom / 100);
+        const faceCenterX = bbox.originX + bbox.width / 2;
+        const midY = (headTopY + chinY) / 2;
+        const panX = -((faceCenterX - img.naturalWidth / 2) * actualScale) / sizeInfo.w;
+        const panY = (0.335 - 0.5) - ((midY - img.naturalHeight / 2) * actualScale) / sizeInfo.h;
+        return { zoom: zoom, panX: panX, panY: panY };
+      }
+
+      async function detectFaceAndAnalyzeQuality(img, origBlob, token) {
+        const W = img.naturalWidth || 0;
+        const H = img.naturalHeight || 0;
+        const warnings = [];
+        const maxSide = Math.max(W, H);
+        if (maxSide > 0 && maxSide < 600) {
+          warnings.push({ key: "warnSmallPhoto", params: { w: W, h: H } });
+        }
+
+        let detector = null;
+        try {
+          detector = await withTimeout(ensureFaceDetector(), 15000);
+        } catch (_) {
+          detector = null;
+        }
+        if (token !== state.sessionToken) return null;
+
+        if (!detector) {
+          return { status: "fail", faceData: null, warnings: warnings };
+        }
+
+        function runDetectOnSource(srcImg, targetW, targetH) {
+          const c = document.createElement("canvas");
+          c.width = targetW;
+          c.height = targetH;
+          const cx = c.getContext("2d");
+          cx.fillStyle = "#FFFFFF";
+          cx.fillRect(0, 0, targetW, targetH);
+          cx.drawImage(srcImg, 0, 0, targetW, targetH);
+          return detector.detect(c);
+        }
+
+        let detResult = null;
+        try {
+          detResult = runDetectOnSource(img, W, H);
+        } catch (_) {
+          if (detector._delegateUsed === "GPU") {
+            try {
+              const vision = await import(MEDIAPIPE_BUNDLE_URL);
+              const fileset = await vision.FilesetResolver.forVisionTasks(MEDIAPIPE_WASM_URL);
+              faceDetectorInstance = await createFaceDetectorWithDelegate(vision, fileset, "CPU");
+              faceDetectorInstance._delegateUsed = "CPU";
+              detector = faceDetectorInstance;
+              detResult = runDetectOnSource(img, W, H);
+            } catch (_) {
+              detResult = null;
+            }
+          }
+        }
+        if (token !== state.sessionToken) return null;
+
+        let best = detResult ? pickMainFaceDetection(detResult.detections) : null;
+
+        if (!best && origBlob) {
+          try {
+            const origImg = await loadImageFromBlob(origBlob);
+            if (token !== state.sessionToken) return null;
+            const origRes = runDetectOnSource(origImg, W, H);
+            best = origRes ? pickMainFaceDetection(origRes.detections) : null;
+          } catch (_) {
+            // Abaikan fallback deteksi original
+          }
+        }
+
+        if (!detResult && !best) {
+          return { status: "fail", faceData: null, warnings: warnings };
+        }
+        if (!best) {
+          return { status: "none", faceData: null, warnings: warnings };
+        }
+
+        const bbox = best.boundingBox;
+        const keypoints = best.keypoints || [];
+        const faceData = { bbox: bbox, keypoints: keypoints, imgW: W, imgH: H };
+
+        if (keypoints.length >= 2) {
+          const kp0 = keypoints[0];
+          const kp1 = keypoints[1];
+          const dx = Math.abs((kp1.x - kp0.x) * W);
+          const dy = Math.abs((kp1.y - kp0.y) * H);
+          if (dx > 1) {
+            const angleDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+            if (angleDeg > 6) {
+              warnings.push({ key: "warnFaceTilted", params: {} });
+            }
+          }
+        }
+
+        if (W > 0 && bbox.width < 0.18 * W) {
+          warnings.push({ key: "warnFaceSmall", params: {} });
+        }
+
+        const faceLum = computeFaceLuminance(img, bbox);
+        if (faceLum !== null && faceLum < 80) {
+          warnings.push({ key: "warnFaceDark", params: {} });
+        }
+
+        return { status: "ok", faceData: faceData, warnings: warnings };
+      }
+
+      function buildFixedLightCanvas(img) {
+        const W = img.naturalWidth;
+        const H = img.naturalHeight;
+        if (!W || !H) return null;
+        const c = document.createElement("canvas");
+        c.width = W;
+        c.height = H;
+        const cx = c.getContext("2d", { willReadFrequently: true });
+        cx.drawImage(img, 0, 0);
+        const imgData = cx.getImageData(0, 0, W, H);
+        const px = imgData.data;
+
+        const hist = new Uint32Array(256);
+        let total = 0;
+        for (let i = 0; i < px.length; i += 4) {
+          if (px[i + 3] > 128) {
+            const lum = Math.min(255, Math.max(0, Math.round(0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2])));
+            hist[lum]++;
+            total++;
+          }
+        }
+        if (total === 0) return null;
+
+        function percentile(p) {
+          const target = Math.floor(total * p);
+          let acc = 0;
+          for (let v = 0; v < 256; v++) {
+            acc += hist[v];
+            if (acc >= target) return v;
+          }
+          return 255;
+        }
+
+        const p01 = percentile(0.01);
+        const p65 = percentile(0.65);
+        const p99 = percentile(0.99);
+
+        const inMin = Math.min(p01, 35);
+        const inMax = Math.max(inMin + 64, Math.min(255, p99 + 6));
+
+        let refLum = p65;
+        if (state.detectedFace && state.detectedFace.bbox) {
+          const fLum = computeFaceLuminance(img, state.detectedFace.bbox);
+          if (fLum !== null) refLum = fLum;
+        }
+        const refNorm = Math.min(0.92, Math.max(0.08, (refLum - inMin) / (inMax - inMin)));
+        const gamma = Math.min(1.15, Math.max(0.60, Math.log(0.56) / Math.log(refNorm)));
+
+        const lut = new Uint8Array(256);
+        const span = inMax - inMin;
+        for (let v = 0; v < 256; v++) {
+          const norm = Math.min(1, Math.max(0, (v - inMin) / span));
+          lut[v] = Math.min(255, Math.max(0, Math.round(255 * Math.pow(norm, gamma))));
+        }
+
+        for (let i = 0; i < px.length; i += 4) {
+          if (px[i + 3] > 0) {
+            px[i] = lut[px[i]];
+            px[i + 1] = lut[px[i + 1]];
+            px[i + 2] = lut[px[i + 2]];
+          }
+        }
+        cx.putImageData(imgData, 0, 0);
+        return c;
+      }
+
       function getBaseScale(img, targetW, targetH) {
         return Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
       }
@@ -2775,7 +3481,10 @@
         ctx.fillRect(0, 0, targetW, targetH);
 
         if (state.photoReady && state.subjectImg) {
-          const img = state.subjectImg;
+          if (state.fixLight && !state.fixedLightCanvas) {
+            state.fixedLightCanvas = buildFixedLightCanvas(state.subjectImg);
+          }
+          const img = (state.fixLight && state.fixedLightCanvas) ? state.fixedLightCanvas : state.subjectImg;
           const baseScale = getBaseScale(img, targetW, targetH);
           const scale = baseScale * (state.zoom / 100);
           const drawW = img.naturalWidth * scale;
@@ -2783,8 +3492,12 @@
           const centerX = targetW / 2 + state.panX * targetW;
           const centerY = targetH / 2 + state.panY * targetH;
 
+          const filters = [];
+          if (state.bw) filters.push("grayscale(100%)");
+          if (state.brightness !== 100) filters.push("brightness(" + state.brightness + "%)");
+          if (state.contrast !== 100) filters.push("contrast(" + state.contrast + "%)");
           if ("filter" in ctx) {
-            ctx.filter = "brightness(" + state.brightness + "%) contrast(" + state.contrast + "%)";
+            ctx.filter = filters.length > 0 ? filters.join(" ") : "none";
           }
           ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
           ctx.filter = "none";
@@ -2844,7 +3557,7 @@
       }
 
       function renderPreview() {
-        const sz = SIZES[state.sizeKey];
+        const sz = getActiveSize();
         const canvas = el.previewCanvas;
         if (canvas.width !== sz.w || canvas.height !== sz.h) {
           canvas.width = sz.w;
@@ -2870,23 +3583,40 @@
         drawGuides(ctx, sz.w, sz.h);
       }
 
+      function applyPoseValues(pose) {
+        state.zoom = pose.zoom;
+        state.panX = pose.panX;
+        state.panY = pose.panY;
+        el.zoomRange.value = String(pose.zoom);
+        el.zoomVal.textContent = pose.zoom + "%";
+      }
+
       function resetAdjustments(keepColorAndSize) {
-        state.zoom = 100;
+        const sz = getActiveSize();
+        const basePose = (keepColorAndSize && state.detectedFace && state.subjectImg)
+          ? computeAutoPoseForSize(state.detectedFace, state.subjectImg, sz)
+          : { zoom: 100, panX: 0, panY: 0 };
+        state.autoPose = basePose;
+        state.manualPoseEdited = false;
+        applyPoseValues(basePose);
         state.brightness = 100;
         state.contrast = 100;
-        state.panX = 0;
-        state.panY = 0;
-        el.zoomRange.value = "100";
+        state.fixLight = false;
         el.brightRange.value = "100";
         el.contrastRange.value = "100";
-        el.zoomVal.textContent = "100%";
         el.brightVal.textContent = "100%";
         el.contrastVal.textContent = "100%";
         if (!keepColorAndSize) {
           state.sizeKey = "3x4";
+          state.customW = 2.5;
+          state.customH = 3.5;
+          if (el.customW) el.customW.value = "2.5";
+          if (el.customH) el.customH.value = "3.5";
+          state.sheetPaper = "4r";
           state.bgKey = "merah";
           state.bgColor = BG_COLORS.merah;
           state.activePreset = null;
+          state.bw = false;
           el.targetKbEnabled.checked = false;
           el.targetKb.value = "200";
           el.birthYear.value = "";
@@ -2903,16 +3633,29 @@
           const img = await loadImageFromBlob(state.originalBlob);
           if (token !== state.sessionToken) return;
           state.subjectImg = img;
+          state.fixedLightCanvas = null;
+          state.detectedFace = null;
+          state.autoPose = null;
+          state.manualPoseEdited = false;
+          state.qualityWarnings = [];
+
+          const analysis = await detectFaceAndAnalyzeQuality(img, null, token);
+          if (token !== state.sessionToken) return;
+          if (analysis) {
+            state.detectedFace = analysis.faceData;
+            state.qualityWarnings = analysis.warnings || [];
+          }
+
           state.photoReady = true;
           state.busy = false;
           resetAdjustments(true);
+          renderQualityWarnings();
           updateStepPills();
           updateButtonsState();
-          const maxSide = Math.max(img.naturalWidth || 0, img.naturalHeight || 0);
-          if (maxSide > 0 && maxSide < 600) {
-            setStatus("warn", "statusFallbackSmall", { w: img.naturalWidth, h: img.naturalHeight });
+          if (analysis && analysis.status === "ok") {
+            setStatus("warn", "statusFallbackFaceAuto");
           } else {
-            setStatus("warn", "statusFallback");
+            setStatus("warn", "statusFallbackFaceManual");
           }
         } catch (err) {
           setStatus("error", "errFallbackLoad", { errObj: err });
@@ -2941,14 +3684,23 @@
         state.busy = true;
         state.photoReady = false;
         state.subjectImg = null;
+        state.fixedLightCanvas = null;
         state.originalBlob = null;
+        state.detectedFace = null;
+        state.autoPose = null;
+        state.manualPoseEdited = false;
+        state.qualityWarnings = [];
         state.lastSingleResult = null;
         state.lastSheetResult = null;
+        renderQualityWarnings();
         renderDownloadResults();
         revokeAllObjectUrls();
         updateStepPills();
         updateButtonsState();
         renderPreview();
+
+        // Lazy-load detektor wajah di latar sambil pemrosesan hapus background berjalan
+        ensureFaceDetector().catch(function () {});
 
         try {
           let workingBlob = file;
@@ -2990,18 +3742,26 @@
           const img = await refineCutout(rawImg, workingBlob);
           if (token !== state.sessionToken) return;
 
+          const analysis = await detectFaceAndAnalyzeQuality(img, workingBlob, token);
+          if (token !== state.sessionToken) return;
+
           state.subjectImg = img;
+          state.fixedLightCanvas = null;
+          state.detectedFace = analysis ? analysis.faceData : null;
+          state.qualityWarnings = analysis ? (analysis.warnings || []) : [];
           state.photoReady = true;
           state.busy = false;
           resetAdjustments(true);
+          renderQualityWarnings();
           updateStepPills();
           updateButtonsState();
 
-          const maxSide = Math.max(img.naturalWidth || 0, img.naturalHeight || 0);
-          if (maxSide > 0 && maxSide < 600) {
-            setStatus("warn", "statusReadySmall", { w: img.naturalWidth, h: img.naturalHeight });
+          if (analysis && analysis.status === "ok") {
+            setStatus("success", "statusReadyFaceAuto");
+          } else if (analysis && analysis.status === "none") {
+            setStatus("success", "statusReadyFaceNone");
           } else {
-            setStatus("success", "statusReady");
+            setStatus("success", "statusReadyFaceFail");
           }
         } catch (err) {
           if (token !== state.sessionToken) return;
@@ -3033,9 +3793,40 @@
       function applySize(sizeKey) {
         if (!SIZES[sizeKey]) return;
         state.sizeKey = sizeKey;
+        if (state.photoReady && state.detectedFace && state.subjectImg) {
+          const nextAuto = computeAutoPoseForSize(state.detectedFace, state.subjectImg, getActiveSize());
+          state.autoPose = nextAuto;
+          if (!state.manualPoseEdited) {
+            applyPoseValues(nextAuto);
+          }
+        }
         syncControlHighlights();
         updateMetaText();
         renderPreview();
+      }
+
+      function applyCustomSizeFromInputs(clampInputs) {
+        const wParsed = clampCustomCm(el.customW.value);
+        const hParsed = clampCustomCm(el.customH.value);
+        if (wParsed !== null) {
+          state.customW = wParsed;
+          if (clampInputs) el.customW.value = String(wParsed);
+        }
+        if (hParsed !== null) {
+          state.customH = hParsed;
+          if (clampInputs) el.customH.value = String(hParsed);
+        }
+        if (state.sizeKey === "bebas") {
+          if (state.photoReady && state.detectedFace && state.subjectImg) {
+            const nextAuto = computeAutoPoseForSize(state.detectedFace, state.subjectImg, getActiveSize());
+            state.autoPose = nextAuto;
+            if (!state.manualPoseEdited) {
+              applyPoseValues(nextAuto);
+            }
+          }
+          updateMetaText();
+          renderPreview();
+        }
       }
 
       function applyEktpFromYear(showHintIfEmpty) {
@@ -3086,6 +3877,13 @@
           applyEktpFromYear(true);
           el.birthYear.focus();
         }
+        if (state.photoReady && state.detectedFace && state.subjectImg) {
+          const nextAuto = computeAutoPoseForSize(state.detectedFace, state.subjectImg, getActiveSize());
+          state.autoPose = nextAuto;
+          if (!state.manualPoseEdited) {
+            applyPoseValues(nextAuto);
+          }
+        }
         syncControlHighlights();
         updateMetaText();
         renderPreview();
@@ -3125,7 +3923,7 @@
       }
 
       function renderSingleExportCanvas() {
-        const sz = SIZES[state.sizeKey];
+        const sz = getActiveSize();
         const outCanvas = document.createElement("canvas");
         outCanvas.width = sz.w;
         outCanvas.height = sz.h;
@@ -3173,7 +3971,8 @@
           }
 
           const bgLabel = state.bgKey || "kustom";
-          const filename = "salmanpasfoto-" + state.sizeKey + "-" + bgLabel + ".jpg";
+          const sz = getActiveSize();
+          const filename = "salmanpasfoto-" + sz.slug + "-" + bgLabel + ".jpg";
           triggerBlobDownload(chosenBlob, filename);
 
           if (targetMissed) {
@@ -3203,53 +4002,101 @@
         }
       }
 
-      async function downloadSheet4RJpg() {
-        if (!state.photoReady || state.busy) return;
-        const sz = SIZES[state.sizeKey];
+      function renderSheetCanvas(paperKey) {
+        const sz = getActiveSize();
+        const layout = getSheetLayout(paperKey, sz);
+        if (!layout.fits) return null;
+        const paper = layout.paper;
         const singleCanvas = renderSingleExportCanvas();
 
         const sheetCanvas = document.createElement("canvas");
-        sheetCanvas.width = SHEET_4R.w;
-        sheetCanvas.height = SHEET_4R.h;
+        sheetCanvas.width = paper.w;
+        sheetCanvas.height = paper.h;
         const ctx = sheetCanvas.getContext("2d");
 
         ctx.fillStyle = "#FFFFFF";
-        ctx.fillRect(0, 0, SHEET_4R.w, SHEET_4R.h);
+        ctx.fillRect(0, 0, paper.w, paper.h);
 
-        const totalW = sz.cols * sz.w + (sz.cols - 1) * sz.gap;
-        const totalH = sz.rows * sz.h + (sz.rows - 1) * sz.gap;
-        const startX = Math.round((SHEET_4R.w - totalW) / 2);
-        const startY = Math.round((SHEET_4R.h - totalH) / 2);
+        const totalW = layout.cols * sz.w + (layout.cols - 1) * layout.gap;
+        const totalH = layout.rows * sz.h + (layout.rows - 1) * layout.gap;
+        const startX = Math.round((paper.w - totalW) / 2);
+        const startY = Math.round((paper.h - totalH) / 2);
 
         ctx.strokeStyle = "#9E9E9E";
         ctx.lineWidth = 1;
 
-        for (let r = 0; r < sz.rows; r++) {
-          for (let c = 0; c < sz.cols; c++) {
-            const x = startX + c * (sz.w + sz.gap);
-            const y = startY + r * (sz.h + sz.gap);
+        for (let r = 0; r < layout.rows; r++) {
+          for (let c = 0; c < layout.cols; c++) {
+            const x = startX + c * (sz.w + layout.gap);
+            const y = startY + r * (sz.h + layout.gap);
             ctx.drawImage(singleCanvas, x, y, sz.w, sz.h);
             ctx.strokeRect(x - 0.5, y - 0.5, sz.w + 1, sz.h + 1);
           }
         }
+        return { canvas: sheetCanvas, layout: layout, sizeInfo: sz };
+      }
+
+      async function downloadSheetJpg() {
+        if (!state.photoReady || state.busy) return;
+        const rendered = renderSheetCanvas(state.sheetPaper);
+        if (!rendered) {
+          setStatus("warn", "errSheetNotFit");
+          return;
+        }
+        const layout = rendered.layout;
+        const paper = layout.paper;
 
         try {
-          const blob = await canvasToJpegBlob(sheetCanvas, 0.94);
-          const filename = "salmanpasfoto-4R-" + state.sizeKey + "-isi" + sz.count + ".jpg";
+          const blob = await canvasToJpegBlob(rendered.canvas, 0.94);
+          const filename = "salmanpasfoto-" + paper.code + "-" + rendered.sizeInfo.slug + "-isi" + layout.count + ".jpg";
           triggerBlobDownload(blob, filename);
 
           state.lastSheetResult = {
-            key: "sheetResOk",
-            params: { filename: filename, bytes: blob.size, count: sz.count }
+            key: "sheetResOkPaper",
+            params: { filename: filename, bytes: blob.size, count: layout.count, paper: paper.code }
           };
           renderDownloadResults();
-          setStatus("success", "statusSheetOk", {
+          setStatus("success", "statusSheetOkPaper", {
             filename: filename,
             bytes: blob.size,
-            count: sz.count
+            count: layout.count,
+            paper: paper.code
           });
         } catch (err) {
           setStatus("error", "errSheetDownload", { errObj: err });
+        }
+      }
+
+      async function printSheet() {
+        if (!state.photoReady || state.busy) return;
+        const rendered = renderSheetCanvas(state.sheetPaper);
+        if (!rendered) {
+          setStatus("warn", "errSheetNotFit");
+          return;
+        }
+        const layout = rendered.layout;
+        const paper = layout.paper;
+
+        try {
+          if (el.printPageStyle) {
+            el.printPageStyle.textContent =
+              "@page { size: " + paper.mmW + "mm " + paper.mmH + "mm; margin: 0; }\n" +
+              "@media print { #printArea img { width: " + paper.mmW + "mm; height: " + paper.mmH + "mm; } }";
+          }
+          const dataUrl = rendered.canvas.toDataURL("image/jpeg", 0.95);
+          await new Promise(function (resolve, reject) {
+            const img = el.printSheetImg;
+            img.onload = function () { resolve(); };
+            img.onerror = function () { reject(makeI18nError("errImgRead")); };
+            img.src = dataUrl;
+            if (typeof img.decode === "function") {
+              img.decode().then(resolve).catch(function () {});
+            }
+          });
+          setStatus("info", "statusPrintOpened", { paper: paper.code, count: layout.count });
+          window.print();
+        } catch (err) {
+          setStatus("error", "errPrintSheet", { errObj: err });
         }
       }
 
@@ -3260,14 +4107,21 @@
         state.busy = false;
         state.photoReady = false;
         state.subjectImg = null;
+        state.fixedLightCanvas = null;
         state.originalBlob = null;
+        state.detectedFace = null;
+        state.autoPose = null;
+        state.manualPoseEdited = false;
+        state.qualityWarnings = [];
         state.lastSingleResult = null;
         state.lastSheetResult = null;
         state.activePointers.clear();
         state.dragStart = null;
         state.pinchStart = null;
+        if (el.printSheetImg) el.printSheetImg.removeAttribute("src");
         revokeAllObjectUrls();
         el.fileInput.value = "";
+        renderQualityWarnings();
         renderDownloadResults();
         resetAdjustments(false);
         updateStepPills();
@@ -3328,6 +4182,7 @@
           const dy = (e.clientY - state.dragStart.clientY) / rectH;
           state.panX = state.dragStart.panX + dx;
           state.panY = state.dragStart.panY + dy;
+          state.manualPoseEdited = true;
           renderPreview();
         } else if (state.activePointers.size === 2 && state.pinchStart) {
           const pts = Array.from(state.activePointers.values());
@@ -3339,6 +4194,7 @@
           el.zoomVal.textContent = nextZoom + "%";
           state.panX = state.pinchStart.panX + (mid.clientX - state.pinchStart.mid.clientX) / rectW;
           state.panY = state.pinchStart.panY + (mid.clientY - state.pinchStart.mid.clientY) / rectH;
+          state.manualPoseEdited = true;
           renderPreview();
         }
       });
@@ -3369,6 +4225,7 @@
         const delta = e.deltaY < 0 ? 5 : -5;
         const nextZoom = Math.min(400, Math.max(30, state.zoom + delta));
         state.zoom = nextZoom;
+        state.manualPoseEdited = true;
         el.zoomRange.value = String(nextZoom);
         el.zoomVal.textContent = nextZoom + "%";
         renderPreview();
@@ -3461,6 +4318,7 @@
 
       el.zoomRange.addEventListener("input", function () {
         state.zoom = Number(el.zoomRange.value);
+        state.manualPoseEdited = true;
         el.zoomVal.textContent = state.zoom + "%";
         renderPreview();
       });
@@ -3477,13 +4335,50 @@
         renderPreview();
       });
 
+      el.customW.addEventListener("input", function () {
+        applyCustomSizeFromInputs(false);
+      });
+      el.customW.addEventListener("change", function () {
+        applyCustomSizeFromInputs(true);
+      });
+      el.customH.addEventListener("input", function () {
+        applyCustomSizeFromInputs(false);
+      });
+      el.customH.addEventListener("change", function () {
+        applyCustomSizeFromInputs(true);
+      });
+
+      el.btnFixLight.addEventListener("click", function () {
+        if (!state.photoReady || state.busy) return;
+        state.fixLight = !state.fixLight;
+        syncControlHighlights();
+        renderPreview();
+      });
+
+      el.btnBw.addEventListener("click", function () {
+        state.bw = !state.bw;
+        syncControlHighlights();
+        renderPreview();
+      });
+
+      paperButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const paper = btn.getAttribute("data-paper");
+          if (!SHEET_PAPERS[paper]) return;
+          state.sheetPaper = paper;
+          syncControlHighlights();
+          updateMetaText();
+        });
+      });
+
       el.btnResetPosisi.addEventListener("click", function () {
         if (!state.photoReady) return;
         resetAdjustments(true);
       });
 
       el.btnDownloadSingle.addEventListener("click", downloadSingleJpg);
-      el.btnDownloadSheet.addEventListener("click", downloadSheet4RJpg);
+      el.btnDownloadSheet.addEventListener("click", downloadSheetJpg);
+      el.btnPrintSheet.addEventListener("click", printSheet);
       el.btnHapusSesi.addEventListener("click", clearSession);
 
       // Language & Theme toggles
