@@ -40,7 +40,7 @@ Jangan mengubah ID dan atribut `data-*` berikut tanpa memperbarui rangkaian uji:
 
 Ricco memberi ACC publish 2026-12-10. Repo publik: https://github.com/riccohsaputra/salmanpasfoto — live di https://riccohsaputra.github.io/salmanpasfoto/ (GitHub Pages dari branch `main`, folder root). Sumber kebenaran file rilis: folder staging `~/workspace/salmanpasfoto/` (`index.html`, `og-image.png`, `LICENSE`, `README.md`, `AGENTS.md`, `robots.txt`, `sitemap.xml`). Folder `uji/` (foto uji Ricco) dan `pratinjau-*.png` TIDAK boleh ikut ter-push. Setiap push berikutnya wajib menyertakan `LICENSE`.
 
-1. **GoatCounter**: Site code belum ada — Ricco akan menambahkannya sendiri dari akun GoatCounter SalmanPDF lalu memberikan kodenya. **Jangan** memasang kode pelacak palsu atau skrip analytics apa pun sebelum site code resmi diberikan.
+1. **GoatCounter**: Site `salmanpasfoto` dibuat Ricco 2026-12-10 (dashboard salmanpasfoto.goatcounter.com); script resmi terpasang di `index.html` sebelum `</body>` (`data-goatcounter="https://salmanpasfoto.goatcounter.com/count"`, pola sama seperti SalmanPDF, tidak tampil di UI).
 2. **`og:image`**: `og-image.png` (1200×630) live; meta `og:image`/`twitter:image`/`og:url` di `index.html` menunjuk URL live di atas.
 3. **Repo GitHub Pages**: SELESAI saat rilis pertama (lihat URL di atas).
 4. ~~QR DANA Traktir Kopi~~: SELESAI 2026-12-10 (QR asli SalmanPDF tertanam, terverifikasi termuat 520×520 di modal).
