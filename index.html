@@ -147,25 +147,27 @@
       text-decoration: none;
       color: var(--text);
       min-width: 0;
+      max-width: 100%;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
       min-width: 0;
+      max-width: 100%;
     }
 
-    /* Logo resmi 08B: wordmark + dua sudut bingkai diagonal (logo/logo-final.svg) */
+    /* Logo resmi 08B: wordmark + tagline + dua sudut bingkai diagonal (logo/logo-final.svg) */
     .brand-logo {
       display: block;
-      height: 46px;
-      width: auto;
+      width: 300px;
+      max-width: 100%;
+      height: auto;
       color: var(--text);
     }
 
-    .brand-tag {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .brand-logo-tag {
+      fill: var(--text-muted);
     }
 
     .header-actions {
@@ -335,6 +337,9 @@
         padding: 0;
         width: 44px;
       }
+      .brand-logo {
+        width: 270px;
+      }
     }
 
     @media (max-width: 480px) {
@@ -344,12 +349,6 @@
       .btn-danger-outline {
         padding: 0;
         width: 44px;
-      }
-      .brand-logo {
-        height: 40px;
-      }
-      .brand-tag {
-        display: none;
       }
       .header-actions {
         gap: 6px;
@@ -1186,14 +1185,14 @@
     <div class="container header-inner">
       <div class="brand">
         <div class="brand-text">
-          <svg class="brand-logo" viewBox="10 10 981 282" role="img" aria-label="salmanpasfoto">
-          <path d="M 82 30 L 30 30 L 30 82" fill="none" stroke="#E5322D" stroke-width="12" stroke-linecap="round"/>
-          <path d="M 919.53125 272 L 971.53125 272 L 971.53125 220" fill="none" stroke="#E5322D" stroke-width="12" stroke-linecap="round"/>
-          <text x="80" y="190" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="124" fill="currentColor" textLength="396" lengthAdjust="spacingAndGlyphs">salman</text>
-          <text x="479.75" y="190" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="124" font-weight="bold" fill="currentColor" textLength="462" lengthAdjust="spacingAndGlyphs">pasfoto</text>
-          <rect x="945.53125" y="164" width="26" height="26" rx="7" fill="#E5322D"/>
-        </svg>
-          <span class="brand-tag" data-i18n="brandTag">Pas foto resmi di browser, gratis tanpa watermark</span>
+          <svg class="brand-logo" viewBox="0 0 1001 320" role="img" aria-label="salmanpasfoto">
+            <path d="M 82 30 L 30 30 L 30 82" fill="none" stroke="#E5322D" stroke-width="12" stroke-linecap="round"/>
+            <path d="M 919.53125 290 L 971.53125 290 L 971.53125 238" fill="none" stroke="#E5322D" stroke-width="12" stroke-linecap="round"/>
+            <text x="80" y="190" font-family="Liberation Sans, Arial, sans-serif" font-size="124" fill="currentColor">salman</text>
+            <text x="479.75" y="190" font-family="Liberation Sans, Arial, sans-serif" font-size="124" font-weight="bold" fill="currentColor">pasfoto</text>
+            <rect x="945.53125" y="164" width="26" height="26" rx="7" fill="#E5322D"/>
+            <text class="brand-logo-tag" x="84" y="254" font-family="Liberation Sans, Arial, sans-serif" font-size="27" font-weight="bold" letter-spacing="6" data-i18n="brandTag">PAS FOTO RESMI · LANGSUNG DI BROWSER</text>
+          </svg>
         </div>
       </div>
 
@@ -1591,7 +1590,7 @@
         id: {
           pageTitle: "SalmanPasFoto — Buat Pas Foto Resmi di Browser, Gratis & Tanpa Unggah",
           pageDesc: "Buat pas foto resmi ukuran 2x3, 3x4, dan 4x6 langsung di browser Anda. Hapus latar belakang otomatis, preset CPNS/SSCASN, lamaran kerja, ijazah, e-KTP, serta lembar cetak 4R. 100% di perangkat Anda.",
-          brandTag: "Pas foto resmi di browser, gratis tanpa watermark",
+          brandTag: "PAS FOTO RESMI · LANGSUNG DI BROWSER",
           coffeeBtn: "Traktir Kopi",
           coffeeAria: "Traktir Kopi",
           langSwitchAria: "Pilih bahasa",
@@ -1738,7 +1737,7 @@
         en: {
           pageTitle: "SalmanPasFoto — Create Official ID Photos in Browser, Free & Private",
           pageDesc: "Create official 2x3, 3x4, and 4x6 ID photos right in your browser. Automatic background removal, civil service, job, diploma, and ID presets, plus 4R print sheets. 100% on your device.",
-          brandTag: "Official ID photos in your browser, free & watermark-free",
+          brandTag: "OFFICIAL ID PHOTO · RIGHT IN YOUR BROWSER",
           coffeeBtn: "Treat Me a Coffee",
           coffeeAria: "Treat Me a Coffee",
           langSwitchAria: "Language",
