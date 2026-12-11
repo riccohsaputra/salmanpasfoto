@@ -20,7 +20,7 @@
     })();
   </script>
   <title>SalmanPasFoto — Buat Pas Foto Resmi di Browser, Gratis &amp; Tanpa Unggah</title>
-  <meta name="description" content="Buat pas foto resmi ukuran 2x3, 3x4, dan 4x6 langsung di browser Anda. Hapus latar belakang otomatis, preset CPNS/SSCASN, lamaran kerja, ijazah, e-KTP, serta lembar cetak 4R. 100% di perangkat Anda.">
+  <meta name="description" content="Buat pas foto resmi ukuran 2x3, 3x4, 4x6, paspor, dan ukuran lain langsung di browser Anda. Hapus latar belakang otomatis, ganti warna latar, atur sendiri ukuran dan batas KB, unduh JPG atau lembar cetak 4R/A4. 100% di perangkat Anda.">
   <meta property="og:title" content="SalmanPasFoto — Buat Pas Foto Resmi di Browser">
   <meta property="og:description" content="Ganti warna latar pas foto, atur ukuran baku 2x3, 3x4, 4x6, unduh JPG satuan atau lembar cetak 4R langsung di browser. Foto tidak pernah diunggah ke server.">
   <meta property="og:type" content="website">
@@ -685,6 +685,10 @@
       gap: 18px;
     }
 
+    .control-group[hidden] {
+      display: none;
+    }
+
     .control-group {
       border-bottom: 1px solid var(--border);
       padding-bottom: 16px;
@@ -728,6 +732,10 @@
       color: var(--text);
       font-size: 0.9rem;
       font-weight: 600;
+    }
+
+    .chip-btn[hidden] {
+      display: none;
     }
 
     .chip-btn:hover {
@@ -1427,14 +1435,15 @@
         </div>
 
         <div class="controls-panel">
-          <!-- Preset satu klik -->
-          <div class="control-group">
+          <!-- Seluruh preset disembunyikan atas arahan Ricco 2026-12-11: manual saja. Kode dormant; hapus atribut hidden untuk menghidupkan lagi. -->
+          <div class="control-group" hidden>
             <span class="control-label" data-i18n="presetLabel">Keperluan umum (atur otomatis satu klik)</span>
             <div class="chip-row">
               <button type="button" class="chip-btn" data-preset="cpns" data-i18n="presetCpns">CPNS / SSCASN</button>
               <button type="button" class="chip-btn" data-preset="lamaran" data-i18n="presetJob">Lamaran Kerja</button>
-              <button type="button" class="chip-btn" data-preset="ijazah" data-i18n="presetDiploma">Ijazah / Sekolah</button>
-              <button type="button" class="chip-btn" data-preset="ektp" data-i18n="presetEktp">e-KTP</button>
+              <!-- Preset ijazah & e-KTP disembunyikan atas arahan Ricco 2026-12-11 (tidak terlalu dibutuhkan); kode dormant, hapus atribut hidden untuk menghidupkan lagi. -->
+              <button type="button" class="chip-btn" data-preset="ijazah" data-i18n="presetDiploma" hidden>Ijazah / Sekolah</button>
+              <button type="button" class="chip-btn" data-preset="ektp" data-i18n="presetEktp" hidden>e-KTP</button>
             </div>
             <div class="ektp-row" id="ektpRow">
               <label for="birthYear" data-i18n="birthYearLabel">Tahun lahir (khusus e-KTP):</label>
@@ -1647,7 +1656,7 @@
       <ul>
         <li data-i18n="limit1">Hasil akhir bergantung pada foto awal (cahaya, ketajaman, dan posisi wajah). Foto yang buram atau gelap tidak bisa disulap menjadi setajam foto studio.</li>
         <li data-i18n="limit2">Tepi rambut hasil potong AI bisa kurang halus dibanding edit manual di studio, terutama untuk rambut keriting/mengembang atau latar foto awal yang ramai.</li>
-        <li data-i18n="limit3">Beberapa instansi mewajibkan foto studio asli atau aturan khusus — selalu cek syarat resmi instansi tujuan. Preset di sini hanya alat bantu, bukan jaminan diterima.</li>
+        <li data-i18n="limit3">Beberapa instansi mewajibkan foto studio asli atau aturan khusus — selalu cek syarat resmi instansi tujuan. Aplikasi ini hanya alat bantu, bukan jaminan berkas diterima.</li>
         <li data-i18n="limit4">Gunakan hanya untuk foto diri sendiri atau keluarga atas izin yang bersangkutan, bukan untuk memalsukan identitas.</li>
       </ul>
     </section>
@@ -1788,7 +1797,7 @@
       const STR = {
         id: {
           pageTitle: "SalmanPasFoto — Buat Pas Foto Resmi di Browser, Gratis & Tanpa Unggah",
-          pageDesc: "Buat pas foto resmi ukuran 2x3, 3x4, dan 4x6 langsung di browser Anda. Hapus latar belakang otomatis, preset CPNS/SSCASN, lamaran kerja, ijazah, e-KTP, serta lembar cetak 4R. 100% di perangkat Anda.",
+          pageDesc: "Buat pas foto resmi ukuran 2x3, 3x4, 4x6, paspor, dan ukuran lain langsung di browser Anda. Hapus latar belakang otomatis, ganti warna latar, atur sendiri ukuran dan batas KB, unduh JPG atau lembar cetak 4R/A4. 100% di perangkat Anda.",
           brandTag: "PAS FOTO RESMI · LANGSUNG DI BROWSER",
           coffeeBtn: "Traktir Kopi",
           coffeeAria: "Traktir Kopi",
@@ -1929,7 +1938,7 @@
           limitsTitle: "Batas Jujur Penggunaan",
           limit1: "Hasil akhir bergantung pada foto awal (cahaya, ketajaman, dan posisi wajah). Foto yang buram atau gelap tidak bisa disulap menjadi setajam foto studio.",
           limit2: "Tepi rambut hasil potong AI bisa kurang halus dibanding edit manual di studio, terutama untuk rambut keriting/mengembang atau latar foto awal yang ramai.",
-          limit3: "Beberapa instansi mewajibkan foto studio asli atau aturan khusus — selalu cek syarat resmi instansi tujuan. Preset di sini hanya alat bantu, bukan jaminan diterima.",
+          limit3: "Beberapa instansi mewajibkan foto studio asli atau aturan khusus — selalu cek syarat resmi instansi tujuan. Aplikasi ini hanya alat bantu, bukan jaminan berkas diterima.",
           limit4: "Gunakan hanya untuk foto diri sendiri atau keluarga atas izin yang bersangkutan, bukan untuk memalsukan identitas.",
           footerLicense: "Open Source di bawah Lisensi MIT",
           coffeeModalTitle: "Traktir Kopi",
@@ -1980,7 +1989,7 @@
         },
         en: {
           pageTitle: "SalmanPasFoto — Create Official ID Photos in Browser, Free & Private",
-          pageDesc: "Create official 2x3, 3x4, and 4x6 ID photos right in your browser. Automatic background removal, civil service, job, diploma, and ID presets, plus 4R print sheets. 100% on your device.",
+          pageDesc: "Create official 2x3, 3x4, 4x6, passport, and other ID photo sizes right in your browser. Automatic background removal, change the background color, set size and KB limit yourself, download a JPG or a 4R/A4 print sheet. 100% on your device.",
           brandTag: "OFFICIAL ID PHOTO · RIGHT IN YOUR BROWSER",
           coffeeBtn: "Treat Me a Coffee",
           coffeeAria: "Treat Me a Coffee",
@@ -2121,7 +2130,7 @@
           limitsTitle: "Honest Limitations",
           limit1: "Final quality depends on your original photo (lighting, sharpness, and pose). A blurry or dark photo cannot be turned into a studio-grade shot.",
           limit2: "AI edge cutouts around hair may look less refined than manual studio retouching, especially for curly/voluminous hair or busy backgrounds.",
-          limit3: "Some institutions require real studio photos or specific rules — always check official guidelines. Presets here are conveniences, not a guarantee of acceptance.",
+          limit3: "Some institutions require real studio photos or specific rules — always check official guidelines. This app is a convenience tool, not a guarantee of acceptance.",
           limit4: "Use only for your own photo or family members with permission — never to forge or falsify identity.",
           footerLicense: "Open Source under the MIT License",
           coffeeModalTitle: "Treat Me a Coffee",
