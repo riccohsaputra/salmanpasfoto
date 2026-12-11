@@ -23,10 +23,12 @@
   <title>SalmanPasFoto — Buat Pas Foto Resmi di Browser, Gratis &amp; Tanpa Unggah</title>
   <meta name="description" content="Buat pas foto resmi ukuran 2x3, 3x4, 4x6, paspor, dan ukuran lain langsung di browser Anda. Hapus latar belakang otomatis, ganti warna latar, atur sendiri ukuran dan batas KB, unduh JPG atau lembar cetak 4R/A4. 100% di perangkat Anda.">
   <meta property="og:title" content="SalmanPasFoto — Buat Pas Foto Resmi di Browser">
-  <meta property="og:description" content="Ganti warna latar pas foto, atur ukuran baku 2x3, 3x4, 4x6, unduh JPG satuan atau lembar cetak 4R langsung di browser. Foto tidak pernah diunggah ke server.">
+  <meta property="og:description" content="Buat pas foto resmi ukuran 2x3, 3x4, 4x6, paspor, dan ukuran lain langsung di browser. Hapus latar otomatis, ganti warna latar, unduh JPG satuan atau lembar cetak 4R/A4 tanpa unggah ke server.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://riccohsaputra.github.io/salmanpasfoto/">
   <meta property="og:image" content="https://riccohsaputra.github.io/salmanpasfoto/og-image.png">
+  <link rel="canonical" href="https://riccohsaputra.github.io/salmanpasfoto/">
+  <meta name="theme-color" content="#FAF9F7">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://riccohsaputra.github.io/salmanpasfoto/og-image.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23FAF9F7%22%2F%3E%3Cpath%20d%3D%22M%2024%2012%20L%2012%2012%20L%2012%2024%22%20fill%3D%22none%22%20stroke%3D%22%23E5322D%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M%2040%2052%20L%2052%2052%20L%2052%2040%22%20fill%3D%22none%22%20stroke%3D%22%23E5322D%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2226%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%231C1E21%22%2F%3E%3C%2Fsvg%3E">
@@ -1203,6 +1205,47 @@
       margin-top: 4px;
     }
 
+    .inapp-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--warn-border);
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .inapp-banner[hidden] {
+      display: none;
+    }
+
+    .inapp-close {
+      flex: 0 0 auto;
+      min-width: 44px;
+      min-height: 44px;
+      margin: -6px -6px -6px 0;
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: inherit;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inapp-close:hover {
+      background-color: rgba(0, 0, 0, 0.06);
+    }
+
     .custom-size-row {
       margin-top: 10px;
       display: none;
@@ -1366,6 +1409,11 @@
           <span class="badge-step">1</span>
           <span data-i18n="step1Title">Pilih foto</span>
         </h1>
+      </div>
+
+      <div id="inAppBanner" class="inapp-banner" role="note" hidden>
+        <span data-i18n="inAppNotice">Anda membuka dari aplikasi lain. Jika foto tidak bisa dipilih, buka halaman ini di Chrome/Safari langsung (menu titik tiga → Buka di browser).</span>
+        <button type="button" id="btnCloseInApp" class="inapp-close" aria-label="Tutup petunjuk" title="Tutup petunjuk" data-i18n-aria="inAppDismissAria" data-i18n-title="inAppDismissAria">×</button>
       </div>
 
       <div class="step1-grid">
@@ -1789,6 +1837,8 @@
       let faceDetectorInstance = null;
       let cameraStream = null;
       let cameraRequestToken = 0;
+      let statusBeforeCamera = null;
+      let canvasFilterSupportedCache = null;
       let LANG = "id";
       try {
         const savedLang = localStorage.getItem("salmanpasfoto-lang");
@@ -1814,6 +1864,8 @@
           step2Short: "Atur",
           step3Short: "Unduh",
           step1Title: "Pilih foto",
+          inAppNotice: "Anda membuka dari aplikasi lain. Jika foto tidak bisa dipilih, buka halaman ini di Chrome/Safari langsung (menu titik tiga → Buka di browser).",
+          inAppDismissAria: "Tutup petunjuk",
           dropZoneAria: "Pilih atau seret file foto JPG, PNG, WebP, atau foto iPhone (HEIC)",
           dropZoneTitle: "Seret foto ke sini atau tekan tombol di bawah",
           dropZoneSub: "Mendukung JPG, PNG, WebP, dan foto iPhone (HEIC). Diproses langsung di perangkat Anda.",
@@ -1837,7 +1889,7 @@
           errCamDenied: "Izin kamera ditolak. Izinkan akses kamera di pengaturan browser (ikon gembok/kamera di bilah alamat), lalu coba lagi — atau pakai tombol Pilih Foto.",
           errCamNotFound: "Kamera tidak ditemukan di perangkat ini. Pastikan kamera terpasang dan aktif, atau pakai tombol Pilih Foto.",
           errCamBusy: "Kamera sedang dipakai aplikasi lain atau tidak bisa dinyalakan. Tutup aplikasi lain (seperti Zoom/Meet/Kamera) lalu coba lagi, atau pakai tombol Pilih Foto.",
-          errCamGeneric: "Gagal menyalakan kamera ({detail}). Izinkan kamera di browser atau pakai tombol Pilih Foto.",
+          errCamGeneric: "Gagal menyalakan kamera. Izinkan kamera di browser atau pakai tombol Pilih Foto.",
           errCamCapture: "Gagal mengambil gambar dari kamera. Coba foto ulang, atau pakai tombol Pilih Foto.",
           aiNote: "Pertama kali, aplikasi mengunduh alat penghapus latar ±40 MB sekali saja (lalu tersimpan di browser). Foto Anda tidak dikirim ke mana pun.",
           tipsAria: "Tips agar hasil rapi",
@@ -1934,7 +1986,7 @@
           sheetResOkPaper: "Terunduh: {filename} ({sizeText}, isi {count} foto di kertas {paper}). Cek folder Unduhan Anda.",
           statusSheetOkPaper: "Terunduh: {filename} ({sizeText}, isi {count} foto pada kertas {paper}). Cek folder Unduhan Anda.",
           errSheetNotFit: "Ukuran pas foto melebihi kertas 4R. Pilih Kertas A4 atau perkecil ukuran foto.",
-          errPrintSheet: "Gagal menyiapkan tampilan cetak: {detail}.",
+          errPrintSheet: "Gagal menyiapkan tampilan cetak. Coba ulangi lagi.",
           statusPrintOpened: "Jendela cetak dibuka untuk kertas {paper} ({count} foto). Pastikan ukuran kertas sesuai dan skala 100%.",
           limitsTitle: "Batas Jujur Penggunaan",
           limit1: "Hasil akhir bergantung pada foto awal (cahaya, ketajaman, dan posisi wajah). Foto yang buram atau gelap tidak bisa disulap menjadi setajam foto studio.",
@@ -1961,11 +2013,12 @@
           statusReady: "Foto siap diatur! Latar belakang sudah dihapus di perangkat Anda. Atur posisi dan ukuran di Langkah 2.",
           statusReadySmall: "Foto siap diatur! Catatan: foto asal berukuran kecil ({w}×{h} piksel), sehingga hasil cetak bisa kurang tajam. Pakai foto yang lebih jelas bila ada, atau lanjutkan.",
           errAiMissing: "Alat penghapus latar tidak tersedia.",
-          errAiFail: "Penghapusan latar AI gagal — kemungkinan koneksi internet terputus saat mengunduh alat AI, atau browser belum mendukung{detail}. Anda bisa memilih foto lagi atau memakai foto asli.",
+          errDecode: "Foto ini tidak bisa dibaca. File-nya mungkin rusak atau formatnya belum didukung. Coba foto lain, atau ubah dulu ke JPG.",
+          errAiFail: "Penghapusan latar AI gagal — kemungkinan koneksi internet terputus saat mengunduh alat AI, atau browser belum mendukung. Anda bisa memilih foto lagi atau memakai foto asli.",
           btnFallback: "Pakai foto asli tanpa hapus background",
           statusFallback: "Memakai foto asli tanpa hapus latar belakang. Anda tetap bisa mengatur posisi, kecerahan, dan mengunduh.",
           statusFallbackSmall: "Memakai foto asli tanpa hapus latar belakang. Catatan: foto asal berukuran kecil ({w}×{h} piksel), hasil cetak mungkin kurang tajam.",
-          errFallbackLoad: "Foto asli gagal dibuka di editor ({detail}). Coba pilih foto lain.",
+          errFallbackLoad: "Foto asli gagal dibuka di editor. Coba pilih foto lain.",
           presetEktpOdd: "Preset e-KTP aktif: tahun lahir {year} (ganjil → latar merah).",
           presetEktpEven: "Preset e-KTP aktif: tahun lahir {year} (genap → latar biru).",
           presetEktpHint: "Isi Tahun lahir (khusus e-KTP) agar warna latar dipilih otomatis: tahun ganjil = merah, tahun genap = biru.",
@@ -1982,10 +2035,10 @@
           statusTargetMissed: "File {filename} tetap terunduh ({sizeText}), tetapi belum bisa sekecil {targetKb} KB. Coba naikkan batas KB atau pilih ukuran foto lebih kecil.",
           singleResOk: "Terunduh: {filename} ({sizeText}). Cek folder Unduhan Anda.",
           statusSingleOk: "Terunduh: {filename} ({sizeText}). Cek folder Unduhan Anda.",
-          errSingleDownload: "Gagal mengunduh pas foto: {detail}. Coba ulangi lagi.",
+          errSingleDownload: "Gagal mengunduh pas foto. Coba ulangi lagi.",
           sheetResOk: "Terunduh: {filename} ({sizeText}, isi {count} foto). Cek folder Unduhan Anda.",
           statusSheetOk: "Terunduh: {filename} ({sizeText}, isi {count} foto pada kertas 4R). Cek folder Unduhan Anda.",
-          errSheetDownload: "Gagal mengunduh lembar cetak 4R: {detail}. Coba ulangi lagi." ,
+          errSheetDownload: "Gagal mengunduh lembar cetak 4R. Coba ulangi lagi.",
           statusCleared: "Sesi dibersihkan. Semua foto sudah dihapus dari memori dan Anda kembali ke Langkah 1."
         },
         en: {
@@ -2006,6 +2059,8 @@
           step2Short: "Adjust",
           step3Short: "Download",
           step1Title: "Choose photo",
+          inAppNotice: "You opened this page inside another app. If choosing a photo doesn't work, open this page directly in Chrome or Safari (three-dot menu → Open in browser).",
+          inAppDismissAria: "Dismiss notice",
           dropZoneAria: "Choose or drag a JPG, PNG, WebP, or iPhone (HEIC) photo",
           dropZoneTitle: "Drag a photo here or tap the button below",
           dropZoneSub: "Supports JPG, PNG, WebP, and iPhone photos (HEIC). Processed locally on your device.",
@@ -2029,7 +2084,7 @@
           errCamDenied: "Camera permission was denied. Allow camera access in your browser settings (lock/camera icon in the address bar) and try again — or use Choose Photo.",
           errCamNotFound: "No camera was found on this device. Make sure a camera is connected and active, or use Choose Photo.",
           errCamBusy: "The camera is in use by another app or could not start. Close other apps using the camera and try again, or use Choose Photo.",
-          errCamGeneric: "Failed to start the camera ({detail}). Allow camera access in your browser or use Choose Photo.",
+          errCamGeneric: "Failed to start the camera. Allow camera access in your browser or use Choose Photo.",
           errCamCapture: "Failed to capture image from the camera. Try retaking, or use Choose Photo.",
           aiNote: "On first use, the app downloads a ~40 MB background-removal tool once (then caches it). Your photo is never sent anywhere.",
           tipsAria: "Tips for a clean result",
@@ -2126,7 +2181,7 @@
           sheetResOkPaper: "Downloaded: {filename} ({sizeText}, {count} photos on {paper}). Check your Downloads folder.",
           statusSheetOkPaper: "Downloaded: {filename} ({sizeText}, {count} photos on {paper} sheet). Check your Downloads folder.",
           errSheetNotFit: "Photo size exceeds 4R paper. Choose A4 Paper or reduce the custom size.",
-          errPrintSheet: "Failed to prepare print layout: {detail}.",
+          errPrintSheet: "Failed to prepare print layout. Please try again.",
           statusPrintOpened: "Print dialog opened for {paper} ({count} photos). Make sure paper size matches and scale is 100%.",
           limitsTitle: "Honest Limitations",
           limit1: "Final quality depends on your original photo (lighting, sharpness, and pose). A blurry or dark photo cannot be turned into a studio-grade shot.",
@@ -2153,11 +2208,12 @@
           statusReady: "Photo is ready! The background has been removed on your device. Adjust position and size in Step 2.",
           statusReadySmall: "Photo is ready! Note: your original photo is small ({w}×{h} px), so prints may look less sharp. Use a clearer photo if available, or continue.",
           errAiMissing: "Background removal function is unavailable.",
-          errAiFail: "AI background removal failed — your internet may have disconnected while downloading the AI tool, or your browser is unsupported{detail}. You can try another photo or use the original photo.",
+          errDecode: "This photo could not be read. The file may be corrupted or the format is not supported yet. Try another photo, or convert it to JPG first.",
+          errAiFail: "AI background removal failed — your internet may have disconnected while downloading the AI tool, or your browser is unsupported. You can try another photo or use the original photo.",
           btnFallback: "Use the original photo without removing the background",
           statusFallback: "Using the original photo without removing the background. You can still adjust position, brightness, and download.",
           statusFallbackSmall: "Using the original photo without removing the background. Note: your original photo is small ({w}×{h} px), so prints may look less sharp.",
-          errFallbackLoad: "Could not load the original photo ({detail}). Please try another photo.",
+          errFallbackLoad: "Could not load the original photo. Please try another photo.",
           presetEktpOdd: "e-KTP preset active: birth year {year} (odd → red background).",
           presetEktpEven: "e-KTP preset active: birth year {year} (even → blue background).",
           presetEktpHint: "Enter your birth year (for e-KTP) to pick the background automatically: odd = red, even = blue.",
@@ -2174,10 +2230,10 @@
           statusTargetMissed: "Downloaded {filename} ({sizeText}), though it couldn't get under {targetKb} KB. Try raising the KB limit or choosing a smaller photo size.",
           singleResOk: "Downloaded: {filename} ({sizeText}). Check your Downloads folder.",
           statusSingleOk: "Downloaded: {filename} ({sizeText}). Check your Downloads folder.",
-          errSingleDownload: "Failed to download photo: {detail}. Please try again.",
+          errSingleDownload: "Failed to download photo. Please try again.",
           sheetResOk: "Downloaded: {filename} ({sizeText}, {count} photos). Check your Downloads folder.",
           statusSheetOk: "Downloaded: {filename} ({sizeText}, {count} photos on 4R sheet). Check your Downloads folder.",
-          errSheetDownload: "Failed to download 4R print sheet: {detail}. Please try again.",
+          errSheetDownload: "Failed to download 4R print sheet. Please try again.",
           statusCleared: "Session cleared. All photo data has been removed from memory and you are back at Step 1."
         }
       };
@@ -2190,6 +2246,9 @@
           const resolved = Object.assign({}, params);
           if (typeof resolved.bytes === "number") {
             resolved.sizeText = formatKb(resolved.bytes);
+          }
+          if (typeof resolved.targetKb === "number") {
+            resolved.targetKb = formatNumberLocale(resolved.targetKb);
           }
           if (resolved.errObj) {
             resolved.detail = getErrorDetail(resolved.errObj);
@@ -2210,7 +2269,7 @@
       function getErrorDetail(err) {
         if (!err) return t("errUnknown");
         if (err.i18nKey) return t(err.i18nKey);
-        return err.message ? err.message : t("errUnknown");
+        return t("errUnknown");
       }
 
       // DOM elements
@@ -2219,6 +2278,8 @@
         btnPilihFoto: document.getElementById("btnPilihFoto"),
         btnKamera: document.getElementById("btnKamera"),
         dropZone: document.getElementById("dropZone"),
+        inAppBanner: document.getElementById("inAppBanner"),
+        btnCloseInApp: document.getElementById("btnCloseInApp"),
         cameraModal: document.getElementById("cameraModal"),
         cameraModalDialog: document.getElementById("cameraModalDialog"),
         btnCloseCameraModal: document.getElementById("btnCloseCameraModal"),
@@ -2278,6 +2339,11 @@
       const paperButtons = Array.from(document.querySelectorAll("[data-paper]"));
 
       // Helpers
+      function formatNumberLocale(num) {
+        const str = String(num);
+        return LANG === "en" ? str : str.replace(".", ",");
+      }
+
       function formatKb(bytes) {
         const num = (bytes / 1024).toFixed(1);
         return (LANG === "en" ? num : num.replace(".", ",")) + " KB";
@@ -2304,10 +2370,6 @@
         const s = state.lastStatus;
         const opts = s.options || {};
         const params = Object.assign({}, s.params || {});
-        if (s.key === "errAiFail") {
-          const detailText = s.params && s.params.errObj ? getErrorDetail(s.params.errObj) : "";
-          params.detail = detailText ? " (" + detailText + ")" : "";
-        }
         el.statusMsg.className = "status-box is-" + s.type;
         el.statusMsg.textContent = "";
 
@@ -2463,6 +2525,7 @@
         el.btnPrintSheet.disabled = !ready || !layout.fits;
         el.btnResetPosisi.disabled = !ready;
         el.btnFixLight.disabled = !ready;
+        el.btnBw.disabled = !ready;
         el.btnHapusSesi.disabled = !state.photoReady && !state.busy && !state.originalBlob && !cameraStream;
         document.querySelectorAll(".download-wait-hint").forEach(function (hintEl) {
           hintEl.hidden = ready;
@@ -2579,6 +2642,92 @@
           };
           img.src = url;
         });
+      }
+
+      function canvasToBlobAsync(canvas, type, quality) {
+        return new Promise(function (resolve) {
+          try {
+            canvas.toBlob(function (b) { resolve(b || null); }, type, quality);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function normalizeImageBlob(blob) {
+        const MAX_SIDE = 2048;
+        let source = null;
+        let srcW = 0;
+        let srcH = 0;
+        let shouldCloseBitmap = false;
+
+        if (typeof createImageBitmap === "function") {
+          try {
+            source = await createImageBitmap(blob, { imageOrientation: "from-image" });
+            shouldCloseBitmap = true;
+            srcW = source.width;
+            srcH = source.height;
+          } catch (_) {
+            try {
+              source = await createImageBitmap(blob);
+              shouldCloseBitmap = true;
+              srcW = source.width;
+              srcH = source.height;
+            } catch (_) {
+              source = null;
+            }
+          }
+        }
+
+        if (!source) {
+          const tempUrl = URL.createObjectURL(blob);
+          try {
+            const img = await new Promise(function (resolve, reject) {
+              const elImg = new Image();
+              elImg.onload = function () { resolve(elImg); };
+              elImg.onerror = function () { reject(makeI18nError("errDecode")); };
+              elImg.src = tempUrl;
+            });
+            source = img;
+            srcW = img.naturalWidth;
+            srcH = img.naturalHeight;
+          } finally {
+            try { URL.revokeObjectURL(tempUrl); } catch (_) {}
+          }
+        }
+
+        if (!srcW || !srcH) {
+          if (shouldCloseBitmap && source && typeof source.close === "function") {
+            try { source.close(); } catch (_) {}
+          }
+          throw makeI18nError("errDecode");
+        }
+
+        try {
+          const maxSide = Math.max(srcW, srcH);
+          const scale = maxSide > MAX_SIDE ? (MAX_SIDE / maxSide) : 1;
+          const targetW = Math.max(1, Math.round(srcW * scale));
+          const targetH = Math.max(1, Math.round(srcH * scale));
+
+          const c = document.createElement("canvas");
+          c.width = targetW;
+          c.height = targetH;
+          const cx = c.getContext("2d");
+          if (!cx) return blob;
+          cx.drawImage(source, 0, 0, targetW, targetH);
+
+          const type = (blob.type || "").toLowerCase();
+          const outType = (type === "image/png" || type === "image/webp") ? "image/png" : "image/jpeg";
+          const outBlob = await canvasToBlobAsync(c, outType, outType === "image/jpeg" ? 0.92 : undefined);
+          return outBlob || blob;
+        } catch (err) {
+          console.warn("Image normalization canvas fallback:", err);
+          return blob;
+        } finally {
+          if (shouldCloseBitmap && source && typeof source.close === "function") {
+            try { source.close(); } catch (_) {}
+          }
+        }
       }
 
       function isHeicFile(file) {
@@ -3484,9 +3633,71 @@
         return Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
       }
 
+      function isCanvasFilterSupported() {
+        if (canvasFilterSupportedCache !== null) return canvasFilterSupportedCache;
+        try {
+          const c = document.createElement("canvas");
+          c.width = 1;
+          c.height = 1;
+          const cx = c.getContext("2d");
+          if (!cx || !("filter" in cx)) {
+            canvasFilterSupportedCache = false;
+            return false;
+          }
+          cx.filter = "brightness(50%)";
+          canvasFilterSupportedCache = cx.filter === "brightness(50%)";
+          return canvasFilterSupportedCache;
+        } catch (_) {
+          canvasFilterSupportedCache = false;
+          return false;
+        }
+      }
+
+      function drawFilteredImageFallback(ctx, img, dx, dy, drawW, drawH, targetW, targetH) {
+        const tmp = document.createElement("canvas");
+        tmp.width = targetW;
+        tmp.height = targetH;
+        const tcx = tmp.getContext("2d", { willReadFrequently: true });
+        tcx.drawImage(img, dx, dy, drawW, drawH);
+        const imgData = tcx.getImageData(0, 0, targetW, targetH);
+        const px = imgData.data;
+        const bFactor = state.brightness / 100;
+        const cFactor = state.contrast / 100;
+        const useBw = state.bw;
+        const useBright = state.brightness !== 100;
+        const useContrast = state.contrast !== 100;
+        for (let i = 0; i < px.length; i += 4) {
+          if (px[i + 3] === 0) continue;
+          let r = px[i];
+          let g = px[i + 1];
+          let b = px[i + 2];
+          if (useBw) {
+            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            r = lum;
+            g = lum;
+            b = lum;
+          }
+          if (useBright) {
+            r *= bFactor;
+            g *= bFactor;
+            b *= bFactor;
+          }
+          if (useContrast) {
+            r = (r - 127.5) * cFactor + 127.5;
+            g = (g - 127.5) * cFactor + 127.5;
+            b = (b - 127.5) * cFactor + 127.5;
+          }
+          px[i] = r < 0 ? 0 : (r > 255 ? 255 : Math.round(r));
+          px[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : Math.round(g));
+          px[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : Math.round(b));
+        }
+        tcx.putImageData(imgData, 0, 0);
+        ctx.drawImage(tmp, 0, 0);
+      }
+
       function drawComposition(ctx, targetW, targetH) {
         ctx.save();
-        ctx.filter = "none";
+        if (isCanvasFilterSupported()) ctx.filter = "none";
         ctx.fillStyle = state.bgColor;
         ctx.fillRect(0, 0, targetW, targetH);
 
@@ -3501,16 +3712,25 @@
           const drawH = img.naturalHeight * scale;
           const centerX = targetW / 2 + state.panX * targetW;
           const centerY = targetH / 2 + state.panY * targetH;
+          const dx = centerX - drawW / 2;
+          const dy = centerY - drawH / 2;
 
           const filters = [];
           if (state.bw) filters.push("grayscale(100%)");
           if (state.brightness !== 100) filters.push("brightness(" + state.brightness + "%)");
           if (state.contrast !== 100) filters.push("contrast(" + state.contrast + "%)");
-          if ("filter" in ctx) {
-            ctx.filter = filters.length > 0 ? filters.join(" ") : "none";
+          if (filters.length > 0) {
+            if (isCanvasFilterSupported()) {
+              ctx.filter = filters.join(" ");
+              ctx.drawImage(img, dx, dy, drawW, drawH);
+              ctx.filter = "none";
+            } else {
+              drawFilteredImageFallback(ctx, img, dx, dy, drawW, drawH, targetW, targetH);
+            }
+          } else {
+            if (isCanvasFilterSupported()) ctx.filter = "none";
+            ctx.drawImage(img, dx, dy, drawW, drawH);
           }
-          ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
-          ctx.filter = "none";
         }
         ctx.restore();
       }
@@ -3612,6 +3832,7 @@
         state.brightness = 100;
         state.contrast = 100;
         state.fixLight = false;
+        state.bw = false;
         el.brightRange.value = "100";
         el.contrastRange.value = "100";
         el.brightVal.textContent = "100%";
@@ -3626,7 +3847,6 @@
           state.bgKey = "merah";
           state.bgColor = BG_COLORS.merah;
           state.activePreset = null;
-          state.bw = false;
           el.targetKbEnabled.checked = false;
           el.targetKb.value = "200";
           el.birthYear.value = "";
@@ -3668,7 +3888,8 @@
             setStatus("warn", "statusFallbackFaceManual");
           }
         } catch (err) {
-          setStatus("error", "errFallbackLoad", { errObj: err });
+          console.warn("Fallback image load failed:", err);
+          setStatus("error", "errFallbackLoad");
         }
       }
 
@@ -3717,12 +3938,23 @@
 
           if (isHeicFile(file)) {
             setStatus("info", "statusHeic", null, { progress: 10 });
-            const heic2any = await ensureHeic2Any();
-            if (token !== state.sessionToken) return;
-            const converted = await heic2any({ blob: file, toType: "image/png" });
-            if (token !== state.sessionToken) return;
-            workingBlob = Array.isArray(converted) ? converted[0] : converted;
+            try {
+              const heic2any = await ensureHeic2Any();
+              if (token !== state.sessionToken) return;
+              const converted = await heic2any({ blob: file, toType: "image/png" });
+              if (token !== state.sessionToken) return;
+              workingBlob = Array.isArray(converted) ? converted[0] : converted;
+              if (!workingBlob) throw makeI18nError("errDecode");
+            } catch (heicErr) {
+              if (token !== state.sessionToken) return;
+              console.warn("HEIC conversion error:", heicErr);
+              const errKey = (heicErr && heicErr.i18nKey === "errHeicDownload") ? "errHeicDownload" : "errDecode";
+              throw makeI18nError(errKey);
+            }
           }
+
+          workingBlob = await normalizeImageBlob(workingBlob);
+          if (token !== state.sessionToken) return;
 
           state.originalBlob = workingBlob;
           updateButtonsState();
@@ -3775,16 +4007,21 @@
           }
         } catch (err) {
           if (token !== state.sessionToken) return;
+          console.warn("Photo processing failed:", err);
           state.busy = false;
           state.photoReady = false;
           updateStepPills();
           updateButtonsState();
-          setStatus(
-            "error",
-            "errAiFail",
-            { errObj: err },
-            { showFallback: Boolean(state.originalBlob) }
-          );
+          if (err && (err.i18nKey === "errDecode" || err.i18nKey === "errHeicDownload")) {
+            setStatus("error", err.i18nKey);
+          } else {
+            setStatus(
+              "error",
+              "errAiFail",
+              null,
+              { showFallback: Boolean(state.originalBlob) }
+            );
+          }
         }
       }
 
@@ -3952,9 +4189,12 @@
           return;
         }
 
-        const outCanvas = renderSingleExportCanvas();
+        const token = state.sessionToken;
+        state.busy = true;
+        updateButtonsState();
 
         try {
+          const outCanvas = renderSingleExportCanvas();
           let chosenBlob = null;
           let targetMissed = false;
 
@@ -3963,6 +4203,7 @@
             let q = 0.92;
             while (q >= 0.099) {
               const candidate = await canvasToJpegBlob(outCanvas, Number(q.toFixed(2)));
+              if (token !== state.sessionToken) return;
               chosenBlob = candidate;
               if (candidate.size <= targetBytes) {
                 break;
@@ -3971,6 +4212,7 @@
             }
             if (chosenBlob && chosenBlob.size > targetBytes) {
               const lowest = await canvasToJpegBlob(outCanvas, 0.1);
+              if (token !== state.sessionToken) return;
               chosenBlob = lowest;
               if (lowest.size > targetBytes) {
                 targetMissed = true;
@@ -3978,9 +4220,10 @@
             }
           } else {
             chosenBlob = await canvasToJpegBlob(outCanvas, 0.92);
+            if (token !== state.sessionToken) return;
           }
 
-          const bgLabel = state.bgKey || "kustom";
+          const bgLabel = state.bgKey || (LANG === "en" ? "custom" : "kustom");
           const sz = getActiveSize();
           const filename = "salmanpasfoto-" + sz.slug + "-" + bgLabel + ".jpg";
           triggerBlobDownload(chosenBlob, filename);
@@ -4008,7 +4251,13 @@
             });
           }
         } catch (err) {
-          setStatus("error", "errSingleDownload", { errObj: err });
+          console.warn("Single download failed:", err);
+          if (token === state.sessionToken) {
+            setStatus("error", "errSingleDownload");
+          }
+        } finally {
+          state.busy = false;
+          updateButtonsState();
         }
       }
 
@@ -4048,17 +4297,23 @@
 
       async function downloadSheetJpg() {
         if (!state.photoReady || state.busy) return;
-        const rendered = renderSheetCanvas(state.sheetPaper);
-        if (!rendered) {
-          setStatus("warn", "errSheetNotFit");
-          return;
-        }
-        const layout = rendered.layout;
-        const paper = layout.paper;
+        const token = state.sessionToken;
+        state.busy = true;
+        updateButtonsState();
 
         try {
+          const rendered = renderSheetCanvas(state.sheetPaper);
+          if (!rendered) {
+            setStatus("warn", "errSheetNotFit");
+            return;
+          }
+          const layout = rendered.layout;
+          const paper = layout.paper;
+
           const blob = await canvasToJpegBlob(rendered.canvas, 0.94);
-          const filename = "salmanpasfoto-" + paper.code + "-" + rendered.sizeInfo.slug + "-isi" + layout.count + ".jpg";
+          if (token !== state.sessionToken) return;
+          const countTag = LANG === "en" ? ("-" + layout.count + "pcs") : ("-isi" + layout.count);
+          const filename = "salmanpasfoto-" + paper.code + "-" + rendered.sizeInfo.slug + countTag + ".jpg";
           triggerBlobDownload(blob, filename);
 
           state.lastSheetResult = {
@@ -4073,21 +4328,31 @@
             paper: paper.code
           });
         } catch (err) {
-          setStatus("error", "errSheetDownload", { errObj: err });
+          console.warn("Sheet download failed:", err);
+          if (token === state.sessionToken) {
+            setStatus("error", "errSheetDownload");
+          }
+        } finally {
+          state.busy = false;
+          updateButtonsState();
         }
       }
 
       async function printSheet() {
         if (!state.photoReady || state.busy) return;
-        const rendered = renderSheetCanvas(state.sheetPaper);
-        if (!rendered) {
-          setStatus("warn", "errSheetNotFit");
-          return;
-        }
-        const layout = rendered.layout;
-        const paper = layout.paper;
+        const token = state.sessionToken;
+        state.busy = true;
+        updateButtonsState();
 
         try {
+          const rendered = renderSheetCanvas(state.sheetPaper);
+          if (!rendered) {
+            setStatus("warn", "errSheetNotFit");
+            return;
+          }
+          const layout = rendered.layout;
+          const paper = layout.paper;
+
           if (el.printPageStyle) {
             el.printPageStyle.textContent =
               "@page { size: " + paper.mmW + "mm " + paper.mmH + "mm; margin: 0; }\n" +
@@ -4103,15 +4368,23 @@
               img.decode().then(resolve).catch(function () {});
             }
           });
+          if (token !== state.sessionToken) return;
           setStatus("info", "statusPrintOpened", { paper: paper.code, count: layout.count });
           window.print();
         } catch (err) {
-          setStatus("error", "errPrintSheet", { errObj: err });
+          console.warn("Print sheet failed:", err);
+          if (token === state.sessionToken) {
+            setStatus("error", "errPrintSheet");
+          }
+        } finally {
+          state.busy = false;
+          updateButtonsState();
         }
       }
 
       function clearSession() {
         document.getElementById("ektpRow").classList.remove("is-visible");
+        statusBeforeCamera = null;
         closeCameraModal(true);
         state.sessionToken++;
         state.busy = false;
@@ -4179,6 +4452,13 @@
         }
       });
 
+      function clampPan(panX, panY) {
+        return {
+          panX: Math.min(0.5, Math.max(-0.5, panX)),
+          panY: Math.min(0.5, Math.max(-0.5, panY))
+        };
+      }
+
       el.previewCanvas.addEventListener("pointermove", function (e) {
         if (!state.photoReady || !state.activePointers.has(e.pointerId)) return;
         state.activePointers.set(e.pointerId, { clientX: e.clientX, clientY: e.clientY });
@@ -4190,8 +4470,9 @@
         if (state.activePointers.size === 1 && state.dragStart) {
           const dx = (e.clientX - state.dragStart.clientX) / rectW;
           const dy = (e.clientY - state.dragStart.clientY) / rectH;
-          state.panX = state.dragStart.panX + dx;
-          state.panY = state.dragStart.panY + dy;
+          const clamped = clampPan(state.dragStart.panX + dx, state.dragStart.panY + dy);
+          state.panX = clamped.panX;
+          state.panY = clamped.panY;
           state.manualPoseEdited = true;
           renderPreview();
         } else if (state.activePointers.size === 2 && state.pinchStart) {
@@ -4202,8 +4483,12 @@
           state.zoom = nextZoom;
           el.zoomRange.value = String(nextZoom);
           el.zoomVal.textContent = nextZoom + "%";
-          state.panX = state.pinchStart.panX + (mid.clientX - state.pinchStart.mid.clientX) / rectW;
-          state.panY = state.pinchStart.panY + (mid.clientY - state.pinchStart.mid.clientY) / rectH;
+          const clamped = clampPan(
+            state.pinchStart.panX + (mid.clientX - state.pinchStart.mid.clientX) / rectW,
+            state.pinchStart.panY + (mid.clientY - state.pinchStart.mid.clientY) / rectH
+          );
+          state.panX = clamped.panX;
+          state.panY = clamped.panY;
           state.manualPoseEdited = true;
           renderPreview();
         }
@@ -4270,6 +4555,7 @@
         if (file) {
           handleFileSelected(file);
         }
+        el.fileInput.value = "";
       });
 
       el.dropZone.addEventListener("dragover", function (e) {
@@ -4366,6 +4652,7 @@
       });
 
       el.btnBw.addEventListener("click", function () {
+        if (!state.photoReady || state.busy) return;
         state.bw = !state.bw;
         syncControlHighlights();
         renderPreview();
@@ -4463,6 +4750,15 @@
         resetCameraView();
         el.cameraModal.classList.remove("is-open");
         el.cameraModal.setAttribute("aria-hidden", "true");
+        if (state.lastStatus && state.lastStatus.key === "statusCamRequesting") {
+          if (statusBeforeCamera) {
+            state.lastStatus = statusBeforeCamera;
+            renderStatus();
+          } else {
+            setStatus(state.photoReady ? "success" : "info", state.photoReady ? "statusReady" : "statusInitial");
+          }
+        }
+        statusBeforeCamera = null;
         if (!skipFocus && el.btnKamera) {
           el.btnKamera.focus();
         }
@@ -4494,6 +4790,9 @@
           return;
         }
 
+        if (!state.lastStatus || state.lastStatus.key !== "statusCamRequesting") {
+          statusBeforeCamera = state.lastStatus ? Object.assign({}, state.lastStatus) : null;
+        }
         setStatus("info", "statusCamRequesting");
 
         try {
@@ -4540,13 +4839,10 @@
           el.btnCamCapture.focus();
         } catch (err) {
           if (reqToken !== cameraRequestToken) return;
+          console.warn("Camera open failed:", err);
           closeCameraModal(true);
           const errKey = getCameraErrorKey(err);
-          if (errKey === "errCamGeneric") {
-            setStatus("error", errKey, { errObj: err });
-          } else {
-            setStatus("error", errKey);
-          }
+          setStatus("error", errKey);
         }
       }
 
@@ -4611,6 +4907,17 @@
       window.addEventListener("pagehide", stopCameraStream);
 
       // Init
+      if (el.inAppBanner) {
+        const ua = navigator.userAgent || "";
+        if (/Instagram|FBAN|FBAV|Threads/i.test(ua)) {
+          el.inAppBanner.hidden = false;
+        }
+      }
+      if (el.btnCloseInApp && el.inAppBanner) {
+        el.btnCloseInApp.addEventListener("click", function () {
+          el.inAppBanner.hidden = true;
+        });
+      }
       applyStaticLang();
       syncControlHighlights();
       updateMetaText();
