@@ -1358,6 +1358,22 @@
         grid-template-columns: 1fr 1fr;
       }
     }
+
+    /* Teks isi rata kiri-kanan, sama seperti SalmanPDF (17 Des 2026).
+       Yang desainnya di tengah (drop zone, petunjuk pratinjau, footer,
+       catatan scan QR) tetap di tengah. */
+    .hero-note,
+    .photo-tips li,
+    .control-note,
+    .status-box,
+    .download-box p,
+    .camera-privacy-note,
+    .quality-warn li,
+    .modal-text,
+    .inapp-banner {
+      text-align: justify;
+      hyphens: auto;
+    }
   </style>
 </head>
 <body>
@@ -1733,6 +1749,7 @@
     <div class="container footer-inner">
       <p class="footer-credit">created by Ricco Abu Salman</p>
       <p data-i18n="footerLicense">Open Source di bawah Lisensi MIT</p>
+      <p data-i18n="footerDjki">SalmanPasFoto tercatat di DJKI Kementerian Hukum RI</p>
     </div>
   </footer>
 
@@ -2012,6 +2029,7 @@
           limit3: "Beberapa instansi mewajibkan foto studio asli atau aturan khusus, selalu cek syarat resmi instansi tujuan. Aplikasi ini hanya alat bantu, bukan jaminan berkas diterima.",
           limit4: "Gunakan hanya untuk foto diri sendiri atau keluarga atas izin yang bersangkutan, bukan untuk memalsukan identitas.",
           footerLicense: "Open Source di bawah Lisensi MIT",
+          footerDjki: "SalmanPasFoto tercatat di DJKI Kementerian Hukum RI",
           coffeeModalTitle: "Traktir Kopi",
           btnCloseModal: "Tutup",
           btnCloseModalAria: "Tutup jendela Traktir Kopi",
@@ -2207,6 +2225,7 @@
           limit3: "Some institutions require real studio photos or specific rules, always check official guidelines. This app is a convenience tool, not a guarantee of acceptance.",
           limit4: "Use only for your own photo or family members with permission, never to forge or falsify identity.",
           footerLicense: "Open Source under the MIT License",
+          footerDjki: "SalmanPasFoto is registered with DJKI, Ministry of Law of Indonesia",
           coffeeModalTitle: "Treat Me a Coffee",
           btnCloseModal: "Close",
           btnCloseModalAria: "Close Treat Me a Coffee dialog",
